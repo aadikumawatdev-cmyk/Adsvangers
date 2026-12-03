@@ -1,0 +1,287 @@
+.adsven-footer-wrapper {
+  width: 100%;
+  padding: 16px 14px 0;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.adsven-footer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: radial-gradient(ellipse 55% 60% at 15% 92%,
+      rgba(37, 63, 178, 0.28),
+      transparent 70%),
+    radial-gradient(ellipse 50% 55% at 72% 85%,
+      rgba(91, 45, 184, 0.22),
+      transparent 70%),
+    linear-gradient(180deg, #020c2c 0%, #030e33 100%);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.adsven-footer-waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.adsven-footer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1290px;
+  margin: 0 auto;
+  padding: 72px 0 26px;
+  box-sizing: border-box;
+}
+
+.adsven-footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1fr 1.05fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.adsven-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.adsven-logo-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.adsven-logo-img {
+  display: block;
+  height: 87px;
+  width: auto;
+  max-width: 225px;
+  object-fit: contain;
+}
+
+.adsven-logo-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.adsven-brand-name {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.adsven-brand-tagline {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #a9b5d1;
+  margin-top: 3px;
+}
+
+.adsven-description {
+  margin: 22px 0 26px;
+  max-width: 309px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #cbd5eb;
+  font-weight: 400;
+}
+
+.adsven-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adsven-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.adsven-social-btn:hover {
+  background-color: #ff4d1c;
+  border-color: #ff4d1c;
+  transform: translateY(-2px);
+}
+
+.adsven-col-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.adsven-heading-underline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+
+.adsven-line-long,
+.adsven-line-dot,
+.adsven-line-short {
+  display: inline-block;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #ff4d1c;
+}
+
+.adsven-line-long {
+  width: 22px;
+}
+
+.adsven-line-dot {
+  width: 4px;
+}
+
+.adsven-line-short {
+  width: 8px;
+}
+
+.adsven-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.adsven-link {
+  font-size: 18px;
+  font-weight: 400;
+  color: #d4ddf0;
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.adsven-link:hover {
+  color: #ff4d1c;
+}
+
+.adsven-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.adsven-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adsven-contact-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #ff4d1c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.adsven-contact-text,
+.adsven-contact-link {
+  font-size: 18px;
+  font-weight: 400;
+  color: #d4ddf0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.adsven-contact-link:hover {
+  color: #ff4d1c;
+}
+
+.adsven-footer-bottom {
+  margin-top: 58px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.adsven-copyright {
+  margin: 0;
+  font-size: 13px;
+  color: #d4ddf0;
+}
+
+.adsven-copyright-accent {
+  color: #ff4d1c;
+  font-weight: 500;
+}
+
+.adsven-legal-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.adsven-legal-link {
+  font-size: 13px;
+  color: #d4ddf0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.adsven-legal-link:hover {
+  color: #ff4d1c;
+}
+
+@media (max-width: 960px) {
+  .adsven-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .adsven-footer-wrapper {
+    padding: 10px 8px 0;
+  }
+
+  .adsven-footer-inner {
+    padding: 48px 22px 24px;
+  }
+
+  .adsven-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .adsven-footer-bottom {
+    margin-top: 40px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
