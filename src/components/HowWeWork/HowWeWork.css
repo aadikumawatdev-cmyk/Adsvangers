@@ -1,0 +1,145 @@
+.how-we-work {
+  padding: 50px 24px;
+  background-color: #ffffff;
+}
+
+.how-we-work__banner {
+  position: relative;
+  max-width: 1675px;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #060a21;
+  background-image: url('../../images/hero-office.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 72px 64px;
+}
+
+.how-we-work__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,
+      rgba(6, 10, 33, 0.86) 0%,
+      rgba(10, 17, 54, 0.78) 55%,
+      rgba(6, 10, 33, 0.88) 100%);
+  pointer-events: none;
+}
+
+.how-we-work__content {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.how-we-work__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.how-we-work__eyebrow-line {
+  position: relative;
+  width: 52px;
+  height: 2px;
+  background-color: #ff4500;
+  display: inline-block;
+}
+
+.how-we-work__eyebrow-dot {
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ff4500;
+}
+
+.how-we-work__eyebrow-text {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ff4500;
+  text-transform: uppercase;
+}
+
+.how-we-work__title {
+  margin: 0 0 42px;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.how-we-work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.how-we-work__card {
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.how-we-work__card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.how-we-work__icon {
+  color: #ffffff;
+  margin-bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-we-work__card-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.how-we-work__card-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+@media (max-width: 992px) {
+  .how-we-work__banner {
+    padding: 56px 32px;
+  }
+
+  .how-we-work__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .how-we-work {
+    padding: 16px 16px 64px;
+  }
+
+  .how-we-work__banner {
+    padding: 40px 20px;
+  }
+}

@@ -97,6 +97,10 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
   }, [])
 
   const handleSelectPage = (event, page) => {
+    if (page === 'home' && window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/')
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    }
     if (onNavigate && page) {
       event.preventDefault()
       onNavigate(page)
