@@ -6,10 +6,10 @@ import './Home.css'
 
 export default function Home({ onNavigate }) {
   return (
-    <main className="home-page">
+    <section className="home-page" aria-label="Home Page">
       <Hero onNavigate={onNavigate} />
       <TrustedSupport onNavigate={onNavigate} />
       <BestServices />
-    </main>
+    </section>
   )
 }

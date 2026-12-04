@@ -1,18 +1,16 @@
 
 import { useEffect, useState } from 'react'
-
 import Home from './pages/Home/Home'
 import About from './pages/About/About'
 import Contact from './pages/Contact/Contact'
-
 import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
-
 import './App.css'
 
 function getPageFromHash() {
   const hash = window.location.hash
 
+  if (hash === '#home') return 'home'
   if (hash === '#about') return 'about'
   if (hash === '#contact') return 'contact'
 
