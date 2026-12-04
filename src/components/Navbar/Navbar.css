@@ -1,10 +1,16 @@
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  background: transparent;
+  background-color: transparent;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
   z-index: 1000;
+}
+
+.navbar--scrolled {
+  background-color: #060a21;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .navbar__container {
