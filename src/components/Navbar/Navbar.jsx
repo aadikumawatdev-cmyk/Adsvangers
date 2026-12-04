@@ -52,7 +52,18 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
   const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileExpanded, setMobileExpanded] = useState(null)
+  const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef(null)
+
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 20)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   useEffect(() => {
     function handleOutsideClick(event) {
@@ -99,7 +110,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
   }
 
   return (
-    <header className="navbar" ref={headerRef}>
+    <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`} ref={headerRef}>
       <div className="navbar__container">
         <a
           href="#home"
