@@ -11,7 +11,7 @@ const quickLinks = [
 ]
 
 const serviceLinks = [
-  { label: 'AI-Powered Solutions', href: '#ai-powered-solutions' },
+  { label: 'AI-Powered Solutions', href: '#ai-powered-solution' },
   { label: 'Custom Technology', href: '#custom-technology' },
   { label: 'Customer Feedback', href: '#customer-feedback' },
   { label: 'Machine Learning', href: '#machine-learning' },
