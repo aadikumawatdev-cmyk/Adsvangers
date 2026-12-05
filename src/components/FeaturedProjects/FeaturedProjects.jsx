@@ -140,7 +140,7 @@ export default function FeaturedProjects({ onSelectProject }) {
   return (
     <section className="featured-projects" aria-labelledby="featured-projects-heading">
       <div className="featured-projects__container">
-        <div className="featured-projects__header">
+        <div className="featured-projects__header" data-aos="fade-up">
           <div className="featured-projects__heading-wrap">
             <div className="featured-projects__eyebrow">
               <span className="featured-projects__eyebrow-line" aria-hidden="true">
@@ -176,7 +176,7 @@ export default function FeaturedProjects({ onSelectProject }) {
           </div>
         </div>
 
-        <div className="featured-projects__viewport">
+        <div className="featured-projects__viewport" data-aos="zoom-in-up">
           <div
             className="featured-projects__track"
             style={{

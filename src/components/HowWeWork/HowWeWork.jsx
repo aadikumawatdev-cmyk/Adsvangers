@@ -54,15 +54,20 @@ export default function HowWeWork() {
             <span className="how-we-work__eyebrow-text">HOW WE WORK</span>
           </div>
 
-          <h2 id="how-we-work-heading" className="how-we-work__title">
+          <h2 id="how-we-work-heading" className="how-we-work__title" data-aos="fade-up">
             How We Work to Deliver
             <br />
             SEO &amp; Marketing Excellence
           </h2>
 
           <div className="how-we-work__grid">
-            {STEPS.map((step) => (
-              <article key={step.id} className="how-we-work__card">
+            {STEPS.map((step, index) => (
+              <article
+                key={step.id}
+                className="how-we-work__card"
+                data-aos="fade-up"
+                data-aos-delay={index * 120}
+              >
                 <div className="how-we-work__icon">{step.icon}</div>
                 <h3 className="how-we-work__card-title">{step.title}</h3>
                 <p className="how-we-work__card-desc">{step.description}</p>

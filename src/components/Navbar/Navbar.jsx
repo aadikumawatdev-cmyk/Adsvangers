@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import brandLogo from '../../images/Brand_logo.png'
 import Button from '../Button/Button'
 import { ChevronDownIcon } from '../Icons/Icons'
+import TopPromoBar from './TopPromoBar'
 import './Navbar.css'
 
 const NAV_ITEMS = [
@@ -115,6 +116,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
 
   return (
     <header className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`} ref={headerRef}>
+      <TopPromoBar onNavigate={onNavigate} />
       <div className="navbar__container">
         <a
           href="#home"

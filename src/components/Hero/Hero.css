@@ -97,8 +97,7 @@
 
 .hero__title {
   margin: 0 0 22px;
-  /* font-size: clamp(44px, 5.4vw, 84px); */
-  font-size: 61px;
+  font-size: clamp(32px, 4.8vw, 61px);
   font-weight: 700;
   line-height: 1.06;
   color: #ffffff;
@@ -108,7 +107,7 @@
 .hero__description {
   margin: 0 0 30px;
   max-width: 470px;
-  font-size: 21px;
+  font-size: clamp(16px, 1.8vw, 21px);
   font-weight: 400;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.82);
@@ -273,7 +272,7 @@
 @media (max-width: 1024px) {
   .hero {
     min-height: auto;
-    padding: 118px 24px 56px;
+    padding: 156px 24px 56px;
   }
 
   .hero__container {
@@ -287,7 +286,8 @@
   }
 
   .hero__image-wrap {
-    max-width: 600px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .hero__video-badge {
@@ -313,7 +313,7 @@
 
 @media (max-width: 540px) {
   .hero {
-    padding: 96px 16px 44px;
+    padding: 132px 16px 44px;
   }
 
   .hero__eyebrow-line {

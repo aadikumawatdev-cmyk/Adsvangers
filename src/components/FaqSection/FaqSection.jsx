@@ -39,7 +39,7 @@ export default function FaqSection({ onNavigate }) {
   return (
     <section className="faq-section" aria-labelledby="faq-heading">
       <div className="faq-section__grid">
-        <div className="faq-section__media">
+        <div className="faq-section__media" data-aos="fade-right">
           <img
             src={heroOffice}
             alt="SEO and digital marketing team collaborating"
@@ -63,7 +63,7 @@ export default function FaqSection({ onNavigate }) {
           </div>
         </div>
 
-        <div className="faq-section__content">
+        <div className="faq-section__content" data-aos="fade-left">
           <div className="faq-section__eyebrow">
             <span className="faq-section__eyebrow-text">FREQUENTLY ASKED QUESTIONS</span>
             <span className="faq-section__eyebrow-line" aria-hidden="true" />

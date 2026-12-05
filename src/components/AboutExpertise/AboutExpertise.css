@@ -209,7 +209,8 @@
   }
 
   .about-expertise__media {
-    max-width: 560px;
+    width: 100%;
+    max-width: 640px;
     margin: 0 auto;
   }
 }

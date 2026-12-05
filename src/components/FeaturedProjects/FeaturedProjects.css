@@ -338,6 +338,14 @@
     flex: 0 0 100%;
   }
 
+  .featured-projects__image-wrap {
+    height: 240px;
+  }
+
+  .featured-projects__floating {
+    margin: -52px 12px 0;
+  }
+
   .project-details__metrics,
   .project-details__grid {
     grid-template-columns: 1fr;

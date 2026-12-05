@@ -1,5 +1,7 @@
 
 import { useEffect, useState } from 'react'
+import AOS from 'aos'
+import 'aos/dist/aos.css'
 import AboutExpertise from '../../components/AboutExpertise/AboutExpertise'
 import BestServices from '../../components/BestServices/BestServices'
 import ClientReviews from '../../components/ClientReviews/ClientReviews'
@@ -39,6 +41,13 @@ export default function Home({ onNavigate }) {
   const [selectedProjectId, setSelectedProjectId] = useState(getProjectIdFromPath)
 
   useEffect(() => {
+    AOS.init({
+      duration: 750,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+    })
+
     const handlePopState = () => {
       setSelectedProjectId(getProjectIdFromPath())
     }
