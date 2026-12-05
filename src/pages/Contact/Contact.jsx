@@ -1,26 +1,84 @@
 import { useState } from 'react'
+import avatarBuyer from '../../images/avatar-1.jpg'
+import avatarPublisher from '../../images/avatar-2.jpg'
+import bannerAnalyticsBg from '../../images/service-analytics.jpg'
 import './Contact.css'
 
-const initialForm = {
-  name: '',
-  email: '',
-  service: 'AI-Powered Solutions',
-  message: '',
-}
+const ROLE_OPTIONS = [
+  {
+    id: 'buyer',
+    label: 'For Buyer',
+    avatar: avatarBuyer,
+    alt: 'Buyer avatar',
+    placeholder:
+      'Tell us about your target keywords, website URL, guest post goals, or ad budget...',
+    services: [
+      'Guest Post Placements',
+      'SEO & Link Building',
+      'Google & Meta Ads',
+      'Content & PR Marketing',
+      'Technical SEO Audit',
+      'Full-Funnel Digital Marketing',
+    ],
+  },
+  {
+    id: 'publisher',
+    label: 'For Publisher',
+    avatar: avatarPublisher,
+    alt: 'Publisher avatar',
+    placeholder:
+      'Share your website URL, niche, monthly organic traffic, DA/DR metrics, and collaboration details...',
+    services: [
+      'List Your Website for Guest Posts',
+      'Sponsored Article Partnerships',
+      'Niche Editorial Collaborations',
+      'High-DA Site Monetization',
+    ],
+  },
+]
 
-const serviceOptions = [
-  'AI-Powered Solutions',
-  'Custom Technology',
-  'Customer Feedback',
-  'Machine Learning',
-  'Language Processing',
-  'Computer Vision',
+const SEO_OVERVIEW_CARDS = [
+  {
+    title: 'Search Engine Optimization (SEO)',
+    description:
+      'Technical site audits, search-intent keyword research, and on-page optimization built to capture high-converting organic traffic and lasting Google rankings.',
+  },
+  {
+    title: 'Authority Guest Posting & Backlinks',
+    description:
+      'Connect with vetted, real-traffic publications for white-hat editorial placements that strengthen domain authority and accelerate keyword movement.',
+  },
+  {
+    title: 'Performance & Paid Digital Ads',
+    description:
+      'Data-backed Google Search, Shopping, and Meta ad funnels engineered to reduce acquisition costs, generate qualified leads, and scale measurable ROAS.',
+  },
 ]
 
 function Contact() {
-  const [formData, setFormData] = useState(initialForm)
+  const [userType, setUserType] = useState('buyer')
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    service: ROLE_OPTIONS[0].services[0],
+    message: '',
+  })
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
+
+  const activeRole =
+    ROLE_OPTIONS.find((role) => role.id === userType) || ROLE_OPTIONS[0]
+
+  function handleRoleSelect(roleId) {
+    const nextRole =
+      ROLE_OPTIONS.find((role) => role.id === roleId) || ROLE_OPTIONS[0]
+    setUserType(roleId)
+    setFormData((prev) => ({
+      ...prev,
+      service: nextRole.services[0],
+    }))
+    if (error) setError('')
+  }
 
   function handleChange(event) {
     const { name, value } = event.target
@@ -39,21 +97,68 @@ function Contact() {
   }
 
   function handleReset() {
-    setFormData(initialForm)
+    setFormData({
+      name: '',
+      email: '',
+      service: activeRole.services[0],
+      message: '',
+    })
     setSubmitted(false)
     setError('')
   }
 
   return (
     <section className="contact-page" aria-label="Contact Page">
-      <div className="contact-hero-wrap">
-        <div className="contact-hero">
-          <span className="contact-eyebrow">GET IN TOUCH</span>
+      <div
+        className="contact-hero"
+        style={{ backgroundImage: `url(${bannerAnalyticsBg})` }}
+      >
+        <div className="contact-hero-overlay" aria-hidden="true" />
+        <svg
+          className="contact-hero-waves"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M-40,220 C260,110 560,290 920,165 C1160,85 1330,155 1490,115"
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.14)"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M-40,270 C320,175 640,315 1020,210 C1230,150 1370,195 1490,170"
+            fill="none"
+            stroke="rgba(255, 77, 28, 0.28)"
+            strokeWidth="1.5"
+          />
+        </svg>
+
+        <div className="contact-hero-inner">
           <h1 className="contact-hero-title">Contact Us</h1>
-          <p className="contact-hero-subtitle">
-            Have a question or ready to launch your next campaign with AdsVangers?
-            Reach out to our team and we will get back to you promptly.
-          </p>
+          <nav className="contact-breadcrumb" aria-label="Breadcrumb">
+            <a href="#home" className="contact-breadcrumb-link">
+              Home
+            </a>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="contact-breadcrumb-arrow"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+            <span className="contact-breadcrumb-current" aria-current="page">
+              Contact Us
+            </span>
+          </nav>
         </div>
       </div>
 
@@ -67,8 +172,9 @@ function Contact() {
               <span className="contact-line-short" />
             </div>
             <p className="contact-info-desc">
-              Our operations focus on data protection, security, and reliable
-              technology delivery. Connect with us through any of the channels below.
+              Ready to scale your search rankings, acquire high-authority backlinks,
+              or monetize your publication? Connect with our SEO and digital marketing
+              specialists through any of the channels below.
             </p>
 
             <div className="contact-cards">
@@ -125,6 +231,33 @@ function Contact() {
               <span className="contact-line-short" />
             </div>
 
+            <div
+              className="contact-role-switch"
+              role="group"
+              aria-label="Select inquiry type"
+            >
+              {ROLE_OPTIONS.map((role) => {
+                const isActive = userType === role.id
+                return (
+                  <button
+                    key={role.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    className={`contact-role-btn ${isActive ? 'is-active' : ''}`}
+                    onClick={() => handleRoleSelect(role.id)}
+                  >
+                    <img
+                      src={role.avatar}
+                      alt={role.alt}
+                      className="contact-role-avatar"
+                    />
+                    <span className="contact-role-label">{role.label}</span>
+                    <span className="contact-role-status" aria-hidden="true" />
+                  </button>
+                )
+              })}
+            </div>
+
             {submitted ? (
               <div className="contact-success" role="status">
                 <div className="contact-success-badge" aria-hidden="true">
@@ -132,9 +265,10 @@ function Contact() {
                 </div>
                 <h3 className="contact-success-title">Message Sent!</h3>
                 <p className="contact-success-text">
-                  Thank you, <strong>{formData.name}</strong>. We received your
-                  inquiry about <strong>{formData.service}</strong> and will reply
-                  to <strong>{formData.email}</strong> shortly.
+                  Thank you, <strong>{formData.name}</strong>. We received your{' '}
+                  <strong>{activeRole.label}</strong> inquiry about{' '}
+                  <strong>{formData.service}</strong> and will reply to{' '}
+                  <strong>{formData.email}</strong> shortly.
                 </p>
                 <button
                   type="button"
@@ -179,7 +313,7 @@ function Contact() {
                     value={formData.service}
                     onChange={handleChange}
                   >
-                    {serviceOptions.map((option) => (
+                    {activeRole.services.map((option) => (
                       <option key={option} value={option}>
                         {option}
                       </option>
@@ -194,7 +328,7 @@ function Contact() {
                     rows="5"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell us about your project or inquiry..."
+                    placeholder={activeRole.placeholder}
                     required
                   />
                 </label>
@@ -213,6 +347,46 @@ function Contact() {
           </div>
         </div>
       </div>
+
+      <section
+        className="contact-seo-section"
+        aria-label="SEO and Digital Marketing Overview"
+      >
+        <div className="contact-seo-container">
+          <div className="contact-seo-header">
+            <div className="contact-seo-eyebrow-row">
+              <span className="contact-seo-eyebrow-line" aria-hidden="true">
+                <span className="contact-seo-eyebrow-dot" />
+              </span>
+              <span className="contact-seo-eyebrow-text">
+                SEO &amp; DIGITAL MARKETING
+              </span>
+            </div>
+            <h2 className="contact-seo-title">
+              Result-Driven Search Optimization &amp; Growth Marketing for Brands &amp; Publishers
+            </h2>
+            <p className="contact-seo-desc">
+              At AdsVangers, our SEO and digital marketing ecosystem bridges ambitious
+              businesses with high-authority publishers. Whether you are a{' '}
+              <strong>Buyer</strong> looking to boost organic rankings through
+              contextual backlinks, technical SEO, and high-ROAS Google &amp; Meta
+              campaigns—or a <strong>Publisher</strong> partnering to monetize
+              credible editorial content—we deliver transparent metrics, real
+              traffic, and measurable growth at every step.
+            </p>
+          </div>
+
+          <div className="contact-seo-grid">
+            {SEO_OVERVIEW_CARDS.map((card) => (
+              <article key={card.title} className="contact-seo-card">
+                <span className="contact-seo-card-accent" aria-hidden="true" />
+                <h3 className="contact-seo-card-title">{card.title}</h3>
+                <p className="contact-seo-card-text">{card.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
     </section>
   )
 }
