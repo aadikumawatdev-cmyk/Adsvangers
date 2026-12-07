@@ -176,7 +176,7 @@ export default function FeaturedProjects({ onSelectProject }) {
           </div>
         </div>
 
-        <div className="featured-projects__viewport" data-aos="zoom-in-up">
+        <div className="featured-projects__viewport" data-aos="fade-up">
           <div
             className="featured-projects__track"
             style={{

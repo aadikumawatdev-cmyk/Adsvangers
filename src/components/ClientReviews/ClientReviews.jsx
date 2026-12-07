@@ -112,7 +112,7 @@ export default function ClientReviews() {
         </div>
 
         <div className="client-reviews__body">
-          <aside className="client-reviews__summary-card" aria-label="Client retention and Trustpilot rating" data-aos="fade-right">
+          <aside className="client-reviews__summary-card" aria-label="Client retention and Trustpilot rating" data-aos="fade-up">
             <div>
               <h3 className="client-reviews__summary-title">Success stories</h3>
               <span className="client-reviews__summary-stat">98%</span>
@@ -145,7 +145,7 @@ export default function ClientReviews() {
             </div>
           </aside>
 
-          <div className="client-reviews__slider-wrap" data-aos="fade-left">
+          <div className="client-reviews__slider-wrap" data-aos="fade-up">
             <div
               ref={trackRef}
               className={`client-reviews__viewport ${isDragging ? 'is-dragging' : ''}`}

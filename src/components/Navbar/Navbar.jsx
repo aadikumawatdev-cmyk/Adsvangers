@@ -9,44 +9,18 @@ const NAV_ITEMS = [
   {
     label: 'Home',
     page: 'home',
-    href: '#home',
+    href: 'home',
     // children: [
     //   { label: 'Home One', page: 'home', href: '#home-1' },
     //   { label: 'Home Two', page: 'home', href: '#home-2' },
     //   { label: 'Home Three', page: 'home', href: '#home-3' },
     // ],
   },
-  { label: 'About', page: 'about', href: '#about' },
-  {
-    label: 'Services',
-    page: 'services',
-    href: '#services',
-    children: [
-      { label: 'All Services', page: 'services', href: '#services-all' },
-      { label: 'Service Details', page: 'services', href: '#services-details' },
-    ],
-  },
-  {
-    label: 'Pages',
-    page: 'about',
-    href: '#pages',
-    children: [
-      { label: 'About Us', page: 'about', href: '#about' },
-      { label: 'Services', page: 'services', href: '#services' },
-      { label: 'Blog', page: 'blog', href: '#blog' },
-      { label: 'Contact', page: 'contact', href: '#contact' },
-    ],
-  },
-  {
-    label: 'Blog',
-    page: 'blog',
-    href: '#blog',
-    children: [
-      { label: 'Blog Grid', page: 'blog', href: '#blog-grid' },
-      { label: 'Blog Details', page: 'blog', href: '#blog-details' },
-    ],
-  },
-  { label: 'Contact', page: 'contact', href: '#contact' },
+  { label: 'About', page: 'about', href: 'about' },
+  { label: 'Services', page: 'services', href: 'services' },
+  { label: 'Guest Post', page: 'about', href: 'guest-post' },
+  { label: 'Blog', page: 'blog', href: 'blog' },
+  { label: 'Contact', page: 'contact', href: 'contact' },
 ]
 
 export default function Navbar({ activePage = 'home', onNavigate }) {
@@ -119,7 +93,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
       <TopPromoBar onNavigate={onNavigate} />
       <div className="navbar__container">
         <a
-          href="#home"
+          href="home"
           className="navbar__brand"
           aria-label="AdsVangers Home"
           onClick={(event) => handleSelectPage(event, 'home')}
@@ -182,7 +156,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
 
         <div className="navbar__actions">
           <Button
-            href="#contact"
+            href="contact"
             className="navbar__cta"
             onClick={(event) => handleSelectPage(event, 'contact')}
           >
@@ -190,7 +164,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
           </Button>
 
           <a
-            href="#menu"
+            href="menu"
             className={`navbar__toggle ${mobileOpen ? 'is-active' : ''}`}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
@@ -263,7 +237,7 @@ export default function Navbar({ activePage = 'home', onNavigate }) {
 
           <div className="navbar__mobile-footer">
             <Button
-              href="#contact"
+              href="contact"
               className="navbar__cta navbar__cta--mobile"
               onClick={(event) => handleSelectPage(event, 'contact')}
             >

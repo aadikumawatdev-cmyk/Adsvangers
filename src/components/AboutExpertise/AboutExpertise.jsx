@@ -32,7 +32,7 @@ export default function AboutExpertise() {
   return (
     <section className="about-expertise" aria-labelledby="about-expertise-heading">
       <div className="about-expertise__container">
-        <div className="about-expertise__media" data-aos="fade-right">
+        <div className="about-expertise__media" data-aos="fade-up">
           <div className="about-expertise__main-image-wrap">
             <img
               src={aboutTeam1}
@@ -79,7 +79,7 @@ export default function AboutExpertise() {
           </div>
         </div>
 
-        <div className="about-expertise__content" data-aos="fade-left">
+        <div className="about-expertise__content" data-aos="fade-up">
           <div className="about-expertise__eyebrow">
             <span className="about-expertise__eyebrow-line" aria-hidden="true">
               <span className="about-expertise__eyebrow-dot" />

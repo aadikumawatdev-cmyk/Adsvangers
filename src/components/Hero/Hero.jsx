@@ -92,11 +92,7 @@ export default function Hero({ onNavigate }) {
               className="hero__image"
             />
 
-            <a
-              href="#intro-video"
-              className="hero__video-badge"
-              aria-label="Watch intro video"
-            >
+            <div className="hero__video-badge" aria-hidden="true">
               <svg
                 className="hero__badge-ring"
                 viewBox="0 0 100 100"
@@ -118,7 +114,7 @@ export default function Hero({ onNavigate }) {
               <span className="hero__play-circle">
                 <PlayIcon />
               </span>
-            </a>
+            </div>
           </div>
         </div>
       </div>
