@@ -1,4 +1,4 @@
-import brandLogo from '../../images/brandlogo.png'
+import Brand_logo from '../../images/Brand_logo.png'
 import './Footer.css'
 
 const quickLinks = [
@@ -6,17 +6,17 @@ const quickLinks = [
   { label: 'About Us', href: '#about' },
   { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Latest Blog', href: '#blog' },
+  { label: 'Blog', href: '#blog' },
   { label: 'Contact', href: '#contact' },
 ]
 
 const serviceLinks = [
-  { label: 'AI-Powered Solutions', href: '#ai-powered-solution' },
-  { label: 'Custom Technology', href: '#custom-technology' },
-  { label: 'Customer Feedback', href: '#customer-feedback' },
-  { label: 'Machine Learning', href: '#machine-learning' },
-  { label: 'Language Processing', href: '#language-processing' },
-  { label: 'Computer Vision', href: '#computer-vision' },
+  { label: 'Classified Ads', href: 'services' },
+  { label: 'Paid Guest Post', href: 'services' },
+  { label: 'Press Release', href: 'services' },
+  { label: 'Blog Post Writing', href: 'services' },
+  { label: 'Article Writing', href: 'services' },
+  { label: 'Social Media Ads', href: 'services' },
 ]
 
 function HeadingUnderline() {
@@ -33,7 +33,7 @@ function BrandLogo() {
   return (
     <a href="#home" className="adsven-logo" aria-label="AdsVangers">
       <img
-        src={brandLogo}
+        src={Brand_logo}
         alt="AdsVangers"
         className="adsven-logo-img"
       />
@@ -41,7 +41,13 @@ function BrandLogo() {
   )
 }
 
-function Footer() {
+function Footer({ onNavigate }) {
+  function handleLegalNavClick(event, page) {
+    if (onNavigate) {
+      event.preventDefault()
+      onNavigate(page)
+    }
+  }
   return (
     <div className="adsven-footer-wrapper">
       <footer className="adsven-footer">
@@ -170,14 +176,14 @@ function Footer() {
               <h3 className="adsven-col-title">Get in Touch</h3>
               <HeadingUnderline />
               <ul className="adsven-contact-list">
-                <li className="adsven-contact-item">
+                {/* <li className="adsven-contact-item">
                   <span className="adsven-contact-badge" aria-hidden="true">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
                     </svg>
                   </span>
                   <span className="adsven-contact-text">9550 Bolsa Ave #126, USA</span>
-                </li>
+                </li> */}
                 <li className="adsven-contact-item">
                   <span className="adsven-contact-badge" aria-hidden="true">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
@@ -209,10 +215,18 @@ function Footer() {
               Reserved.
             </p>
             <div className="adsven-legal-links">
-              <a href="#terms" className="adsven-legal-link">
+              <a
+                href="#terms"
+                className="adsven-legal-link"
+                onClick={(event) => handleLegalNavClick(event, 'terms')}
+              >
                 Terms &amp; Conditions
               </a>
-              <a href="#privacy" className="adsven-legal-link">
+              <a
+                href="#privacy"
+                className="adsven-legal-link"
+                onClick={(event) => handleLegalNavClick(event, 'privacy')}
+              >
                 Privacy Policy
               </a>
             </div>

@@ -82,7 +82,7 @@ function AnimatedStatValue({ target, decimals, suffix, shouldStart }) {
       return
     }
 
-    const duration = 1600
+    const duration = 3000
     let startTime = null
     let frameId = 0
 

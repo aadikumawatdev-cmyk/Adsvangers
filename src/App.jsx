@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react'
 import Home from './pages/Home/Home'
 import About from './pages/About/About'
 import Contact from './pages/Contact/Contact'
+import Terms from './pages/Terms/Terms'
+import Privacy from './pages/Privacy/Privacy'
 import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 import './App.css'
@@ -13,6 +15,8 @@ function getPageFromHash() {
   if (hash === '#home') return 'home'
   if (hash === '#about') return 'about'
   if (hash === '#contact') return 'contact'
+  if (hash === '#terms') return 'terms'
+  if (hash === '#privacy') return 'privacy'
 
   return 'home'
 }
@@ -48,6 +52,14 @@ function App() {
       return <Contact />
     }
 
+    if (activePage === 'terms') {
+      return <Terms onNavigate={handleNavigate} />
+    }
+
+    if (activePage === 'privacy') {
+      return <Privacy onNavigate={handleNavigate} />
+    }
+
     return <About />
   }
 
@@ -62,7 +74,7 @@ function App() {
         {renderPage()}
       </main>
 
-      <Footer />
+      <Footer onNavigate={handleNavigate} />
     </div>
   )
 }
