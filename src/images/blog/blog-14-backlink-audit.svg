@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Backlink Audit Step-by-Step">
+  <defs>
+    <linearGradient id="bg-14" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020c2c"/>
+      <stop offset="100%" stop-color="#0c2359"/>
+    </linearGradient>
+    <radialGradient id="glow-14" cx="82%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ff4d1c" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ff4d1c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-14" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg-14)"/>
+  <rect width="1200" height="750" fill="url(#grid-14)"/>
+  <rect width="1200" height="750" fill="url(#glow-14)"/>
+
+  <!-- Left editorial copy column -->
+  <rect x="72" y="88" width="210" height="38" rx="19" fill="rgba(255,77,28,0.18)" stroke="#ff4d1c" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="96" cy="107" r="5" fill="#ff4d1c"/>
+  <text x="112" y="113" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">LINK AUDIT</text>
+
+  <text x="72" y="210" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">
+    <tspan x="72" dy="0">Backlink Audit</tspan><tspan x="72" dy="54">Step-by-Step</tspan>
+  </text>
+  <text x="72" y="340" fill="rgba(226,232,240,0.84)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500">
+    <tspan x="72" dy="0">Inspect Anchors, Reclaim 404s</tspan><tspan x="72" dy="32">&amp; Close Authority Gaps</tspan>
+  </text>
+
+  <!-- Brand footer mark -->
+  <rect x="72" y="618" width="166" height="44" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <circle cx="98" cy="640" r="8" fill="#ff4d1c"/>
+  <text x="118" y="646" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">AdsVangers</text>
+
+  <!-- Right visual module -->
+  
+      <rect x="575" y="96" width="550" height="558" rx="26" fill="#ffffff"/>
+      <text x="615" y="150" fill="#091235" font-family="system-ui, sans-serif" font-size="22" font-weight="800">Referring Domain Health</text>
+
+      <circle cx="715" cy="275" r="82" fill="none" stroke="#e2e8f0" stroke-width="22"/>
+      <circle cx="715" cy="275" r="82" fill="none" stroke="#16a34a" stroke-width="22" stroke-dasharray="425 515" transform="rotate(-90 715 275)"/>
+      <text x="715" y="272" text-anchor="middle" fill="#091235" font-family="system-ui, sans-serif" font-size="30" font-weight="800">84%</text>
+      <text x="715" y="298" text-anchor="middle" fill="#64748b" font-family="system-ui, sans-serif" font-size="13">Clean Editorial</text>
+
+      <rect x="835" y="206" width="245" height="44" rx="10" fill="#f8fafc"/>
+      <text x="855" y="233" fill="#091235" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Branded Anchors: 48%</text>
+      <rect x="835" y="264" width="245" height="44" rx="10" fill="#f8fafc"/>
+      <text x="855" y="291" fill="#091235" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Partial Match: 36%</text>
+      <rect x="835" y="322" width="245" height="44" rx="10" fill="#fff2ef"/>
+      <text x="855" y="349" fill="#ff4d1c" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Exact Match: 16%</text>
+
+      <rect x="615" y="420" width="465" height="190" rx="18" fill="#091235"/>
+      <text x="645" y="464" fill="#ff4d1c" font-family="system-ui, sans-serif" font-size="13" font-weight="800">AUDIT CHECKLIST</text>
+      <text x="645" y="502" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="600">✓ Export Search Console + Index Data</text>
+      <text x="645" y="538" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="600">✓ Reclaim Broken 404 Backlinks</text>
+      <text x="645" y="574" fill="#ffffff" font-family="system-ui, sans-serif" font-size="16" font-weight="600">✓ Balance Anchor Ratios Safely</text>
+    
+</svg>

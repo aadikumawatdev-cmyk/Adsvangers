@@ -4,6 +4,7 @@ import Home from './pages/Home/Home'
 import About from './pages/About/About'
 import Contact from './pages/Contact/Contact'
 import Services from './pages/Services/Services'
+import Blog from './pages/Blog/Blog'
 import Terms from './pages/Terms/Terms'
 import Privacy from './pages/Privacy/Privacy'
 import Navbar from './components/Navbar/Navbar'
@@ -16,6 +17,7 @@ function getPageFromPath() {
 
   if (path === '/about' || hash === '#about') return 'about'
   if (path === '/services' || hash === '#services') return 'services'
+  if (path === '/blog' || hash === '#blog') return 'blog'
   if (path === '/contact' || hash === '#contact') return 'contact'
   if (path === '/terms' || hash === '#terms') return 'terms'
   if (path === '/privacy' || hash === '#privacy') return 'privacy'
@@ -61,6 +63,10 @@ function App() {
 
     if (activePage === 'services') {
       return <Services onNavigate={handleNavigate} />
+    }
+
+    if (activePage === 'blog') {
+      return <Blog onNavigate={handleNavigate} />
     }
 
     if (activePage === 'contact') {

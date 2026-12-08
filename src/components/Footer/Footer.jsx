@@ -2,12 +2,12 @@ import Brand_logo from '../../images/Brand_logo.png'
 import './Footer.css'
 
 const quickLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', page: 'home', href: '#home' },
+  { label: 'About Us', page: 'about', href: '#about' },
+  { label: 'Services', page: 'services', href: '#services' },
+  { label: 'Projects', page: 'home', href: '#projects' },
+  { label: 'Blog', page: 'blog', href: '#blog' },
+  { label: 'Contact', page: 'contact', href: '#contact' },
 ]
 
 const serviceLinks = [
@@ -150,7 +150,11 @@ function Footer({ onNavigate }) {
               <ul className="adsven-link-list">
                 {quickLinks.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href} className="adsven-link">
+                    <a
+                      href={item.href}
+                      className="adsven-link"
+                      onClick={(event) => handleLegalNavClick(event, item.page)}
+                    >
                       {item.label}
                     </a>
                   </li>

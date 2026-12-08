@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Agency vs. Marketplace">
+  <defs>
+    <linearGradient id="bg-09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020c2c"/>
+      <stop offset="100%" stop-color="#162863"/>
+    </linearGradient>
+    <radialGradient id="glow-09" cx="82%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ff4d1c" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ff4d1c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-09" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg-09)"/>
+  <rect width="1200" height="750" fill="url(#grid-09)"/>
+  <rect width="1200" height="750" fill="url(#glow-09)"/>
+
+  <!-- Left editorial copy column -->
+  <rect x="72" y="88" width="210" height="38" rx="19" fill="rgba(255,77,28,0.18)" stroke="#ff4d1c" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="96" cy="107" r="5" fill="#ff4d1c"/>
+  <text x="112" y="113" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">US &amp; UK GUIDE</text>
+
+  <text x="72" y="210" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">
+    <tspan x="72" dy="0">Agency vs.</tspan><tspan x="72" dy="54">Marketplace</tspan>
+  </text>
+  <text x="72" y="340" fill="rgba(226,232,240,0.84)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500">
+    <tspan x="72" dy="0">USA &amp; UK Buyer Checklist</tspan><tspan x="72" dy="32">for Cost, Speed &amp; Control</tspan>
+  </text>
+
+  <!-- Brand footer mark -->
+  <rect x="72" y="618" width="166" height="44" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <circle cx="98" cy="640" r="8" fill="#ff4d1c"/>
+  <text x="118" y="646" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">AdsVangers</text>
+
+  <!-- Right visual module -->
+  
+      <rect x="570" y="110" width="265" height="530" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+      <text x="702" y="164" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="19" font-weight="700">Traditional Agency</text>
+      <rect x="605" y="196" width="195" height="12" rx="6" fill="rgba(255,255,255,0.2)"/>
+      <text x="605" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Monthly Retainer</text>
+      <rect x="605" y="278" width="190" height="14" rx="7" fill="#ef4444"/>
+      <text x="605" y="344" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">4–6 Weeks Launch</text>
+      <rect x="605" y="358" width="130" height="14" rx="7" fill="#f59e0b"/>
+      <text x="605" y="424" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="14">Blended Markup</text>
+      <rect x="605" y="438" width="150" height="14" rx="7" fill="#94a3b8"/>
+
+      <rect x="860" y="110" width="265" height="530" rx="22" fill="#ffffff" stroke="#ff4d1c" stroke-width="3"/>
+      <text x="992" y="164" text-anchor="middle" fill="#091235" font-family="system-ui, sans-serif" font-size="19" font-weight="800">SEO Marketplace</text>
+      <rect x="895" y="196" width="195" height="12" rx="6" fill="#ff4d1c"/>
+      <text x="895" y="264" fill="#475569" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Pay Per Placement</text>
+      <rect x="895" y="278" width="195" height="14" rx="7" fill="#16a34a"/>
+      <text x="895" y="344" fill="#475569" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Fast Turnaround</text>
+      <rect x="895" y="358" width="195" height="14" rx="7" fill="#16a34a"/>
+      <text x="895" y="424" fill="#475569" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Pre-Vetted US/UK Sites</text>
+      <rect x="895" y="438" width="195" height="14" rx="7" fill="#2563eb"/>
+      <rect x="895" y="518" width="195" height="48" rx="24" fill="#ff4d1c"/>
+      <text x="992" y="548" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="15" font-weight="700">100% Transparent</text>
+    
+</svg>

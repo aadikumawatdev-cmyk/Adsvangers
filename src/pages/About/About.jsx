@@ -82,7 +82,7 @@ function AnimatedStatValue({ target, decimals, suffix, shouldStart }) {
       return
     }
 
-    const duration = 3000
+    const duration = 8000
     let startTime = null
     let frameId = 0
 
@@ -374,8 +374,8 @@ function About() {
               </div>
 
               <div className="about-cta-row">
-                <a href="#contact" className="about-cta-btn">
-                  <span>Explore More</span>
+                <a href="contact" className="about-cta-btn">
+                  <span>Ask For More</span>
                   <svg
                     width="15"
                     height="15"

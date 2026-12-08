@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Digital PR for Money Pages">
+  <defs>
+    <linearGradient id="bg-11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08102e"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="glow-11" cx="82%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ff4d1c" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ff4d1c" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-11" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg-11)"/>
+  <rect width="1200" height="750" fill="url(#grid-11)"/>
+  <rect width="1200" height="750" fill="url(#glow-11)"/>
+
+  <!-- Left editorial copy column -->
+  <rect x="72" y="88" width="210" height="38" rx="19" fill="rgba(255,77,28,0.18)" stroke="#ff4d1c" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="96" cy="107" r="5" fill="#ff4d1c"/>
+  <text x="112" y="113" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="700" letter-spacing="1.2">REVENUE PR</text>
+
+  <text x="72" y="210" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.8">
+    <tspan x="72" dy="0">Digital PR for</tspan><tspan x="72" dy="54">Money Pages</tspan>
+  </text>
+  <text x="72" y="340" fill="rgba(226,232,240,0.84)" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500">
+    <tspan x="72" dy="0">Route Media Authority Into</tspan><tspan x="72" dy="32">Commercial Service URLs</tspan>
+  </text>
+
+  <!-- Brand footer mark -->
+  <rect x="72" y="618" width="166" height="44" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <circle cx="98" cy="640" r="8" fill="#ff4d1c"/>
+  <text x="118" y="646" fill="#ffffff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="700">AdsVangers</text>
+
+  <!-- Right visual module -->
+  
+      <rect x="575" y="96" width="550" height="558" rx="26" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
+      <rect x="635" y="136" width="430" height="92" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>
+      <text x="850" y="176" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="700">1. News &amp; Digital PR Mentions</text>
+      <text x="850" y="204" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="14">High-DR Media Authority</text>
+
+      <path d="M 850 228 L 850 278" stroke="#ff4d1c" stroke-width="4"/>
+      <polygon points="840,272 860,272 850,288" fill="#ff4d1c"/>
+
+      <rect x="665" y="290" width="370" height="92" rx="16" fill="#2563eb"/>
+      <text x="850" y="330" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="19" font-weight="700">2. Research &amp; Guide Hub</text>
+      <text x="850" y="358" text-anchor="middle" fill="#dbeafe" font-family="system-ui, sans-serif" font-size="14">Internal Link Equity Funnel</text>
+
+      <path d="M 850 382 L 850 432" stroke="#ff4d1c" stroke-width="4"/>
+      <polygon points="840,426 860,426 850,442" fill="#ff4d1c"/>
+
+      <rect x="635" y="446" width="430" height="162" rx="20" fill="#ffffff" stroke="#ff4d1c" stroke-width="3"/>
+      <text x="850" y="494" text-anchor="middle" fill="#ff4d1c" font-family="system-ui, sans-serif" font-size="13" font-weight="800">COMMERCIAL TARGET</text>
+      <text x="850" y="530" text-anchor="middle" fill="#091235" font-family="system-ui, sans-serif" font-size="24" font-weight="800">3. Money Page Conversions</text>
+      <text x="850" y="564" text-anchor="middle" fill="#16a34a" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Higher Rankings + Qualified Leads</text>
+    
+</svg>
