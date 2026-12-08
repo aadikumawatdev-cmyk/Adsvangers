@@ -3,7 +3,7 @@ import serviceAnalytics from '../../images/service-analytics.jpg'
 import serviceConsulting from '../../images/service-consulting.jpg'
 import serviceManaged from '../../images/service-managed.jpg'
 import serviceProtection from '../../images/service-protection.jpg'
-import serviceCloud from '../../images/services-tech.jpg'
+import serviceCloud from '../../images/services-marketing-new.jpg'
 import { CheckIcon } from '../Icons/Icons'
 import './BestServices.css'
 

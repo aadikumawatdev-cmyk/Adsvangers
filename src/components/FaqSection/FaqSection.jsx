@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import heroOffice from '../../images/hero-office.jpg'
+import heroOffice from '../../images/faq-marketing-new.jpg'
 import './FaqSection.css'
 
 const FAQ_ITEMS = [

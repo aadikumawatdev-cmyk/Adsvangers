@@ -22,7 +22,7 @@ const PROMO_ITEMS = [
   },
   {
     id: 'guestpost',
-    badge: 'SEO',
+    badge: 'SEO', 
     badgeBg: '#ff4500',
     text: 'High-DR Guest Posting & Authority Backlinks — Pay Only When Satisfied',
   },
