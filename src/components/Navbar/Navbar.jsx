@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   },
   { label: 'About', page: 'about', href: 'about' },
   { label: 'Services', page: 'services', href: 'services' },
+  { label: 'Press Release', page: 'press-release', href: 'press-release' },
   { label: 'Guest Post', page: 'about', href: 'guest-post' },
   { label: 'Blog', page: 'blog', href: 'blog' },
   { label: 'Contact', page: 'contact', href: 'contact' },

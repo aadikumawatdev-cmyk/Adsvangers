@@ -1,4 +1,4 @@
-import aboutTeam1 from '../../images/about-team-1.jpg'
+import aboutTeam1 from '../../images/about-marketing-new.jpg'
 import aboutTeam2 from '../../images/about-team-2.jpg'
 import './AboutExpertise.css'
 

@@ -2,7 +2,7 @@ import avatar1 from '../../images/avatar-1.jpg'
 import avatar2 from '../../images/avatar-2.jpg'
 import avatar3 from '../../images/avatar-3.jpg'
 import avatar4 from '../../images/avatar-4.jpg'
-import heroOffice from '../../images/hero-office.jpg'
+import heroOffice from '../../images/hero-marketing-new.jpg'
 import Button from '../Button/Button'
 import {
   FacebookIcon,

@@ -5,6 +5,7 @@ import About from './pages/About/About'
 import Contact from './pages/Contact/Contact'
 import Services from './pages/Services/Services'
 import Blog from './pages/Blog/Blog'
+import PressRelease from './pages/PressRelease/PressRelease'
 import Terms from './pages/Terms/Terms'
 import Privacy from './pages/Privacy/Privacy'
 import Navbar from './components/Navbar/Navbar'
@@ -18,6 +19,7 @@ function getPageFromPath() {
   if (path === '/about' || hash === '#about') return 'about'
   if (path === '/services' || hash === '#services') return 'services'
   if (path === '/blog' || hash === '#blog') return 'blog'
+  if (path === '/press-release' || hash === '#press-release') return 'press-release'
   if (path === '/contact' || hash === '#contact') return 'contact'
   if (path === '/terms' || hash === '#terms') return 'terms'
   if (path === '/privacy' || hash === '#privacy') return 'privacy'
@@ -67,6 +69,10 @@ function App() {
 
     if (activePage === 'blog') {
       return <Blog onNavigate={handleNavigate} />
+    }
+
+    if (activePage === 'press-release') {
+      return <PressRelease onNavigate={handleNavigate} />
     }
 
     if (activePage === 'contact') {

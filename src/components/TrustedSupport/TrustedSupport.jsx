@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import heroOffice from '../../images/hero-office.jpg'
+import heroOffice from '../../images/support-marketing-new.jpg'
 import supportVr from '../../images/support-vr.png'
 import Button from '../Button/Button'
 import { CheckIcon } from '../Icons/Icons'
