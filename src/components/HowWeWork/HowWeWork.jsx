@@ -1,3 +1,4 @@
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import './HowWeWork.css'
 
 const STEPS = [
@@ -54,11 +55,12 @@ export default function HowWeWork() {
             <span className="how-we-work__eyebrow-text">HOW WE WORK</span>
           </div>
 
-          <h2 id="how-we-work-heading" className="how-we-work__title" data-aos="fade-up">
-            How We Work to Deliver
-            <br />
-            SEO &amp; Marketing Excellence
-          </h2>
+          <SplitTextHeading
+            as="h2"
+            id="how-we-work-heading"
+            className="how-we-work__title"
+            text="How We Work to Deliver SEO & Marketing Excellence"
+          />
 
           <div className="how-we-work__grid">
             {STEPS.map((step, index) => (

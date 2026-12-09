@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SplitTextHeading from '../../components/SplitText/SplitTextHeading'
 import avatarBuyer from '../../images/avatar-1.jpg'
 import avatarPublisher from '../../images/avatar-2.jpg'
 import bannerAnalyticsBg from '../../images/service-analytics.jpg'
@@ -135,7 +136,7 @@ function Contact() {
         </svg>
 
         <div className="contact-hero-inner">
-          <h1 className="contact-hero-title">Contact Us</h1>
+          <SplitTextHeading as="h1" className="contact-hero-title" text="Contact Us" />
           <nav className="contact-breadcrumb" aria-label="Breadcrumb">
             <a href="#home" className="contact-breadcrumb-link">
               Home
@@ -165,7 +166,11 @@ function Contact() {
       <div className="contact-container">
         <div className="contact-grid">
           <div className="contact-info-col">
-            <h2 className="contact-section-title">Let&apos;s Start a Conversation</h2>
+            <SplitTextHeading
+              as="h2"
+              className="contact-section-title"
+              text="Let's Start a Conversation"
+            />
             <div className="contact-underline" aria-hidden="true">
               <span className="contact-line-long" />
               <span className="contact-line-dot" />
@@ -224,7 +229,11 @@ function Contact() {
           </div>
 
           <div className="contact-form-card">
-            <h2 className="contact-section-title">Send Us a Message</h2>
+            <SplitTextHeading
+              as="h2"
+              className="contact-section-title"
+              text="Send Us a Message"
+            />
             <div className="contact-underline" aria-hidden="true">
               <span className="contact-line-long" />
               <span className="contact-line-dot" />
@@ -362,9 +371,11 @@ function Contact() {
                 SEO &amp; DIGITAL MARKETING
               </span>
             </div>
-            <h2 className="contact-seo-title">
-              Result-Driven Search Optimization &amp; Growth Marketing for Brands &amp; Publishers
-            </h2>
+            <SplitTextHeading
+              as="h2"
+              className="contact-seo-title"
+              text="Result-Driven Search Optimization & Growth Marketing for Brands & Publishers"
+            />
             <p className="contact-seo-desc">
               At AdsVangers, our SEO and digital marketing ecosystem bridges ambitious
               businesses with high-authority publishers. Whether you are a{' '}

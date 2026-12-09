@@ -1,3 +1,4 @@
+import SplitTextHeading from '../../components/SplitText/SplitTextHeading'
 import './ProjectDetails.css'
 
 export default function ProjectDetailsLayout({
@@ -10,7 +11,7 @@ export default function ProjectDetailsLayout({
   return (
     <article className="pd-page">
       <header className="pd-hero">
-        <h1 className="pd-hero__title">Project Details</h1>
+        <SplitTextHeading as="h1" className="pd-hero__title" text="Project Details" />
         <div className="pd-hero__breadcrumb">
           <button type="button" className="pd-hero__breadcrumb-btn" onClick={onBackHome}>
             Home
@@ -28,7 +29,7 @@ export default function ProjectDetailsLayout({
 
           <div className="pd-intro-grid">
             <div>
-              <h2 className="pd-heading">{project.introHeading}</h2>
+              <SplitTextHeading as="h2" className="pd-heading" text={project.introHeading} />
               <p className="pd-text">{project.introText}</p>
               <div className="pd-sub-images">
                 {project.subImages.map((img, idx) => (
@@ -57,7 +58,7 @@ export default function ProjectDetailsLayout({
           </div>
 
           <section className="pd-section">
-            <h2 className="pd-heading">{project.factsHeading}</h2>
+            <SplitTextHeading as="h2" className="pd-heading" text={project.factsHeading} />
             <p className="pd-text">{project.factsText}</p>
             <ul className="pd-checklist">
               {project.checklist.map((item) => (
@@ -72,7 +73,7 @@ export default function ProjectDetailsLayout({
           </section>
 
           <section className="pd-section">
-            <h2 className="pd-heading">The Results of Our Project</h2>
+            <SplitTextHeading as="h2" className="pd-heading" text="The Results of Our Project" />
             <p className="pd-text">{project.resultsText}</p>
             <div className="pd-results-grid">
               {project.resultsHighlights.map((item) => (

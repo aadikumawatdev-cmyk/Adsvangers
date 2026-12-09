@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import heroOffice from '../../images/faq-marketing-new.jpg'
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import './FaqSection.css'
 
 const FAQ_ITEMS = [
@@ -69,11 +70,12 @@ export default function FaqSection({ onNavigate }) {
             <span className="faq-section__eyebrow-line" aria-hidden="true" />
           </div>
 
-          <h2 id="faq-heading" className="faq-section__title">
-            Discover Our Complete SEO
-            <br />
-            &amp; Marketing Solutions
-          </h2>
+          <SplitTextHeading
+            as="h2"
+            id="faq-heading"
+            className="faq-section__title"
+            text="Discover Our Complete SEO & Marketing Solutions"
+          />
 
           <div className="faq-section__list">
             {FAQ_ITEMS.map((item) => {

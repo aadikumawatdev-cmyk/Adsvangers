@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import SplitTextHeading from '../../components/SplitText/SplitTextHeading'
 import servicesTech from '../../images/services-tech.jpg'
 import prFaqIcon from '../../images/pr-faq-icon.png'
 import PrBrandLogo from './PrBrandLogo'
@@ -92,7 +93,7 @@ export default function PressRelease({ onNavigate }) {
       <header className="pr-hero">
         <div className="pr-hero__overlay" aria-hidden="true" />
         <div className="pr-hero__inner">
-          <h1 className="pr-hero__title">Press Release</h1>
+          <SplitTextHeading as="h1" className="pr-hero__title" text="Press Release" />
           <div className="pr-hero__breadcrumb">
             <button
               type="button"
@@ -110,9 +111,11 @@ export default function PressRelease({ onNavigate }) {
       <section className="pr-intro">
         <div className="pr-intro__container">
           <span className="pr-intro__eyebrow">PRESS RELEASE DISTRIBUTION</span>
-          <h2 className="pr-intro__title">
-            Get Featured on Top Global Media &amp; News Publications
-          </h2>
+          <SplitTextHeading
+            as="h2"
+            className="pr-intro__title"
+            text="Get Featured on Top Global Media & News Publications"
+          />
           <p className="pr-intro__desc">
             Amplify your brand announcement, product launch, or company milestone with guaranteed
             press release distribution across Yahoo Finance, AP News, Business Insider, Reuters,
@@ -339,11 +342,12 @@ export default function PressRelease({ onNavigate }) {
       <section className="pr-info-section" aria-labelledby="pr-info-heading">
         <div className="pr-info-section__container">
           <div className="pr-info-section__content">
-            <h2 id="pr-info-heading" className="pr-info-section__title">
-              What is a Press Release
-              <br />
-              <span>Distribution Service?</span>
-            </h2>
+            <SplitTextHeading
+              as="h2"
+              id="pr-info-heading"
+              className="pr-info-section__title"
+              text="What is a Press Release Distribution Service?"
+            />
 
             <p className="pr-info-section__desc">
               <strong>Press release distribution</strong> is the process of sending a company
@@ -394,13 +398,12 @@ export default function PressRelease({ onNavigate }) {
       <section className="pr-choose-section" aria-labelledby="pr-choose-heading">
         <div className="pr-choose-section__container">
           <div className="pr-choose-section__header">
-            <h2 id="pr-choose-heading" className="pr-choose-section__title">
-              How to Choose a Press
-              <br />
-              Release Distribution
-              <br />
-              Service
-            </h2>
+            <SplitTextHeading
+              as="h2"
+              id="pr-choose-heading"
+              className="pr-choose-section__title"
+              text="How to Choose a Press Release Distribution Service"
+            />
 
             <div className="pr-choose-section__meta">
               <p className="pr-choose-section__sub">
@@ -488,11 +491,12 @@ export default function PressRelease({ onNavigate }) {
       <section className="pr-faq-section" aria-labelledby="pr-faq-heading">
         <div className="pr-faq-section__container">
           <div className="pr-faq-section__left">
-            <h2 id="pr-faq-heading" className="pr-faq-section__title">
-              Frequently Asked
-              <br />
-              Questions
-            </h2>
+            <SplitTextHeading
+              as="h2"
+              id="pr-faq-heading"
+              className="pr-faq-section__title"
+              text="Frequently Asked Questions"
+            />
             <img
               src={prFaqIcon}
               alt="Frequently Asked Questions"

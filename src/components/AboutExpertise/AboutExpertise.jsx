@@ -1,5 +1,6 @@
 import aboutTeam1 from '../../images/about-marketing-new.jpg'
 import aboutTeam2 from '../../images/about-team-2.jpg'
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import './AboutExpertise.css'
 
 const FEATURES = [
@@ -89,9 +90,12 @@ export default function AboutExpertise() {
             </span>
           </div>
 
-          <h2 id="about-expertise-heading" className="about-expertise__title">
-            Our Growth Strategies Drive Measurable Results
-          </h2>
+          <SplitTextHeading
+            as="h2"
+            id="about-expertise-heading"
+            className="about-expertise__title"
+            text="Our Growth Strategies Drive Measurable Results"
+          />
 
           <p className="about-expertise__description">
             We help businesses rank higher on search engines, build lasting domain authority, and

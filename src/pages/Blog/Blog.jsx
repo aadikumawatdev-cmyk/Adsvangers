@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import SplitTextHeading from '../../components/SplitText/SplitTextHeading'
 import bannerAnalyticsBg from '../../images/service-analytics.jpg'
 import { BLOG_CATEGORIES, BLOG_POSTS } from './blogPosts'
 import './Blog.css'
@@ -110,9 +111,11 @@ export default function Blog({ onNavigate }) {
         </svg>
 
         <div className="blog-banner__inner">
-          <h1 className="blog-banner__title">
-            {activePost ? activePost.category : 'SEO & Marketing Blog'}
-          </h1>
+          <SplitTextHeading
+            as="h1"
+            className="blog-banner__title"
+            text={activePost ? activePost.category : 'SEO & Marketing Blog'}
+          />
           <nav className="blog-banner__breadcrumb" aria-label="Breadcrumb">
             <button
               type="button"
@@ -168,7 +171,11 @@ export default function Blog({ onNavigate }) {
                   <span className="blog-card__readtime">{activePost.readTime}</span>
                 </div>
 
-                <h2 className="blog-detail-title">{activePost.title}</h2>
+                <SplitTextHeading
+                  as="h2"
+                  className="blog-detail-title"
+                  text={activePost.title}
+                />
 
                 {activePost.intro.map((paragraph, index) => (
                   <p key={index} className="blog-detail-paragraph">
@@ -331,7 +338,11 @@ export default function Blog({ onNavigate }) {
             </div>
 
             <div className="blog-section-head">
-              <h2 className="blog-section-title">More articles</h2>
+              <SplitTextHeading
+                as="h2"
+                className="blog-section-title"
+                text="More articles"
+              />
               <span className="blog-results-count">
                 Showing {paginatedPosts.length} of {filteredPosts.length} articles
                 {totalPages > 1 ? ` (Page ${safePage} of ${totalPages})` : ''}

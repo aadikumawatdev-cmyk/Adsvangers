@@ -5,6 +5,7 @@ import serviceManaged from '../../images/service-managed.jpg'
 import serviceProtection from '../../images/service-protection.jpg'
 import serviceCloud from '../../images/services-marketing-new.jpg'
 import { CheckIcon } from '../Icons/Icons'
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import './BestServices.css'
 
 const SERVICE_TABS = [
@@ -93,9 +94,11 @@ export default function BestServices() {
             <span className="best-services__eyebrow-line" aria-hidden="true" />
             <span className="best-services__eyebrow-text">Our Best Services</span>
           </div>
-          <h2 className="best-services__title">
-            Best Innovative Solution for Businesses
-          </h2>
+          <SplitTextHeading
+            as="h2"
+            className="best-services__title"
+            text="Best Innovative Solution for Businesses"
+          />
         </div>
 
         <div className="best-services__card">
