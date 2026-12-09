@@ -3,6 +3,7 @@ import avatar1 from '../../images/avatar-1.jpg'
 import avatar2 from '../../images/avatar-2.jpg'
 import avatar3 from '../../images/avatar-3.jpg'
 import avatar4 from '../../images/avatar-4.jpg'
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import './ClientReviews.css'
 
 const REVIEWS = [
@@ -97,11 +98,12 @@ export default function ClientReviews() {
               <span className="client-reviews__eyebrow-line" aria-hidden="true" />
             </div>
 
-            <h2 id="client-reviews-heading" className="client-reviews__title">
-              Here’s What Customer
-              <br />
-              our clients say
-            </h2>
+            <SplitTextHeading
+              as="h2"
+              id="client-reviews-heading"
+              className="client-reviews__title"
+              text="Here’s What Customer our clients say"
+            />
           </div>
 
           <div className="client-reviews__rating-summary">

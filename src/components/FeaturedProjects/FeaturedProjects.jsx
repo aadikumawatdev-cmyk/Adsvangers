@@ -5,6 +5,7 @@ import serviceManaged from '../../images/service-managed.jpg'
 import serviceProtection from '../../images/service-protection.jpg'
 import aboutTeam1 from '../../images/about-team-1.jpg'
 import aboutTeam2 from '../../images/about-team-2.jpg'
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import './FeaturedProjects.css'
 
 export const FEATURED_PROJECTS = [
@@ -149,11 +150,12 @@ export default function FeaturedProjects({ onSelectProject }) {
               <span className="featured-projects__eyebrow-text">OUR PROJECTS</span>
             </div>
 
-            <h2 id="featured-projects-heading" className="featured-projects__title">
-              Featured projects we’re
-              <br />
-              proud to share
-            </h2>
+            <SplitTextHeading
+              as="h2"
+              id="featured-projects-heading"
+              className="featured-projects__title"
+              text="Featured projects we’re proud to share"
+            />
           </div>
 
           <div className="featured-projects__controls">

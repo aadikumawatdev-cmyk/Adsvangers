@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SplitTextHeading from '../../components/SplitText/SplitTextHeading'
 import serviceAnalytics from '../../images/service-analytics.jpg'
 import serviceConsulting from '../../images/service-consulting.jpg'
 import serviceManaged from '../../images/service-managed.jpg'
@@ -206,7 +207,7 @@ export default function Services({ onNavigate }) {
       <header className="services-banner">
         <div className="services-banner__overlay" aria-hidden="true" />
         <div className="services-banner__inner">
-          <h1 className="services-banner__title">Services</h1>
+          <SplitTextHeading as="h1" className="services-banner__title" text="Services" />
           <div className="services-banner__breadcrumb">
             <button
               type="button"
@@ -224,9 +225,11 @@ export default function Services({ onNavigate }) {
       <section className="services-intro">
         <div className="services-intro__container">
           <span className="services-intro__eyebrow">OUR SERVICES</span>
-          <h2 className="services-intro__title">
-            SEO, Guest Posting &amp; Digital Marketing Services
-          </h2>
+          <SplitTextHeading
+            as="h2"
+            className="services-intro__title"
+            text="SEO, Guest Posting & Digital Marketing Services"
+          />
           <p className="services-intro__subtitle">
             Choose a category below to explore our tailored solutions designed to grow your rankings,
             traffic, and revenue.
@@ -267,7 +270,11 @@ export default function Services({ onNavigate }) {
 
                 <div className="service-item-card__body">
                   <span className="service-item-card__subtitle">{service.subtitle}</span>
-                  <h2 className="service-item-card__title">{service.title}</h2>
+                  <SplitTextHeading
+                    as="h2"
+                    className="service-item-card__title"
+                    text={service.title}
+                  />
                   <p className="service-item-card__desc">{service.description}</p>
 
                   <ul className="service-item-card__points">

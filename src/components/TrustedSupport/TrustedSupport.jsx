@@ -3,6 +3,7 @@ import heroOffice from '../../images/support-marketing-new.jpg'
 import supportVr from '../../images/support-vr.png'
 import Button from '../Button/Button'
 import { CheckIcon } from '../Icons/Icons'
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import './TrustedSupport.css'
 
 const TABS = [
@@ -102,9 +103,11 @@ export default function TrustedSupport({ onNavigate }) {
             <span className="support__eyebrow-text">Our Trusted Support</span>
           </div>
 
-          <h2 className="support__title">
-            Growing Your Business with Powerful SEO & Digital Marketing Strategies
-          </h2>
+          <SplitTextHeading
+            as="h2"
+            className="support__title"
+            text="Growing Your Business with Powerful SEO & Digital Marketing Strategies"
+          />
 
           <div className="support__tabs" role="tablist" aria-label="Company overview">
             {TABS.map((tab) => (

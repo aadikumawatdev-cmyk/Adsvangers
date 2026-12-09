@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import SplitTextHeading from '../../components/SplitText/SplitTextHeading'
 import aboutTeamMain from '../../images/about-team-1.jpg'
 import aboutTeamSub from '../../images/about-team-2.jpg'
 import bannerAnalyticsBg from '../../images/service-analytics.jpg'
@@ -233,7 +234,7 @@ function About() {
         </svg>
 
         <div className="about-banner-inner">
-          <h1 className="about-banner-title">About Us</h1>
+          <SplitTextHeading as="h1" className="about-banner-title" text="About Us" />
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
             <a href="home" className="about-breadcrumb-link">
               Home
@@ -285,11 +286,11 @@ function About() {
                 <span className="about-eyebrow-text">MORE ABOUT US</span>
               </div>
 
-              <h2 className="about-title">
-                Empowering Brands with
-                <br />
-                Powerful SEO &amp; Digital Marketing Solutions
-              </h2>
+              <SplitTextHeading
+                as="h2"
+                className="about-title"
+                text="Empowering Brands with Powerful SEO & Digital Marketing Solutions"
+              />
 
               <p className="about-description">
                 At AdsVangers, we help businesses build a stronger digital presence
@@ -451,11 +452,11 @@ function About() {
               </span>
               <span className="about-eyebrow-text">WORKING PROCESS</span>
             </div>
-            <h2 className="about-section-heading">
-              Get your SEO &amp; marketing
-              <br />
-              growth in 4 easy steps
-            </h2>
+            <SplitTextHeading
+              as="h2"
+              className="about-section-heading"
+              text="Get your SEO & marketing growth in 4 easy steps"
+            />
           </div>
 
           <div className="about-process-grid">
@@ -530,9 +531,11 @@ function About() {
           <div className="about-cta-banner">
             <div className="about-cta-banner-copy">
               <span className="about-cta-banner-eyebrow">GROW WITH ADSVANGERS</span>
-              <h2 className="about-cta-banner-title">
-                Ready to Rank Higher &amp; Scale Your Digital Revenue?
-              </h2>
+              <SplitTextHeading
+                as="h2"
+                className="about-cta-banner-title"
+                text="Ready to Rank Higher & Scale Your Digital Revenue?"
+              />
             </div>
             <a href="#contact" className="about-cta-btn">
               <span>Request Free SEO Audit</span>

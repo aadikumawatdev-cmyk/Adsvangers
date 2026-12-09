@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import avatar1 from '../../images/avatar-1.jpg'
 import avatar2 from '../../images/avatar-2.jpg'
 import avatar3 from '../../images/avatar-3.jpg'
 import avatar4 from '../../images/avatar-4.jpg'
 import heroOffice from '../../images/hero-marketing-new.jpg'
 import Button from '../Button/Button'
+import SplitTextHeading from '../SplitText/SplitTextHeading'
 import {
   FacebookIcon,
   InstagramIcon,
@@ -28,6 +30,24 @@ const AVATARS = [
 ]
 
 export default function Hero({ onNavigate }) {
+  const [tilt, setTilt] = useState({ x: 0, y: 0, rx: 0, ry: 0 })
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width - 0.5
+    const py = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({
+      x: px * 16,
+      y: py * 16,
+      rx: -py * 8,
+      ry: px * 8,
+    })
+  }
+
+  const handleMouseLeave = () => {
+    setTilt({ x: 0, y: 0, rx: 0, ry: 0 })
+  }
+
   const handleServicesClick = (event) => {
     if (onNavigate) {
       event.preventDefault()
@@ -45,8 +65,11 @@ export default function Hero({ onNavigate }) {
             </span>
           </div>
 
-          <h1 className="hero__title">Making Premium Guest Posting Easy for Everyone
-          </h1>
+          <SplitTextHeading
+            as="h1"
+            className="hero__title"
+            text="Making Premium Guest Posting Easy for Everyone"
+          />
 
           <p className="hero__description">
             Get Backlinks From Top Rated Websites!!!
@@ -85,11 +108,18 @@ export default function Hero({ onNavigate }) {
         </div>
 
         <div className="hero__media">
-          <div className="hero__image-wrap">
+          <div
+            className="hero__image-wrap"
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+          >
             <img
               src={heroOffice}
               alt="Software engineer working at desk"
               className="hero__image"
+              style={{
+                transform: `perspective(900px) translate3d(${tilt.x}px, ${tilt.y}px, 0) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(1.03)`,
+              }}
             />
 
             <div className="hero__video-badge" aria-hidden="true">
