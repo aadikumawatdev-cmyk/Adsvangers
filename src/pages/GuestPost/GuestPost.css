@@ -1,0 +1,94 @@
+.guest-post-page {
+  width: 100%;
+  background-color: #f8fafc;
+}
+
+.guest-post-banner {
+  position: relative;
+  width: 100%;
+  padding: 190px 24px 96px;
+  background-color: #020c2c;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  text-align: center;
+  color: #ffffff;
+}
+
+.guest-post-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 48% 70% at 18% 82%, rgba(37, 99, 235, 0.36), transparent 72%),
+    radial-gradient(ellipse 46% 65% at 82% 28%, rgba(255, 77, 28, 0.24), transparent 68%),
+    linear-gradient(110deg, rgba(2, 10, 38, 0.92) 0%, rgba(5, 17, 64, 0.84) 52%, rgba(2, 10, 38, 0.92) 100%);
+  z-index: 0;
+}
+
+.guest-post-banner__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.guest-post-banner__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.guest-post-banner__title {
+  margin: 0 0 14px;
+  font-size: clamp(36px, 4.4vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.guest-post-banner__breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.guest-post-banner__crumb-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.guest-post-banner__crumb-btn:hover {
+  color: #ff4d1c;
+}
+
+@media (max-width: 1280px) {
+  .guest-post-banner {
+    padding: 158px 24px 82px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .guest-post-banner {
+    padding: 138px 24px 72px;
+  }
+}
+
+@media (max-width: 600px) {
+  .guest-post-banner {
+    padding: 112px 18px 58px;
+  }
+}

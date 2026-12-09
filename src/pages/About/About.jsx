@@ -235,7 +235,7 @@ function About() {
         <div className="about-banner-inner">
           <h1 className="about-banner-title">About Us</h1>
           <nav className="about-breadcrumb" aria-label="Breadcrumb">
-            <a href="#home" className="about-breadcrumb-link">
+            <a href="home" className="about-breadcrumb-link">
               Home
             </a>
             <svg

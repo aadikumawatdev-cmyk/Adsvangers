@@ -137,7 +137,7 @@ function Contact() {
         <div className="contact-hero-inner">
           <h1 className="contact-hero-title">Contact Us</h1>
           <nav className="contact-breadcrumb" aria-label="Breadcrumb">
-            <a href="#home" className="contact-breadcrumb-link">
+            <a href="home" className="contact-breadcrumb-link">
               Home
             </a>
             <svg
