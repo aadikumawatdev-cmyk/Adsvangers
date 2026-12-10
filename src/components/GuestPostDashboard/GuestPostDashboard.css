@@ -277,10 +277,33 @@
 .gpd-country-cell {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 13px;
   font-weight: 600;
   color: #334155;
+}
+
+.gpd-country-flag {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+.gpd-country-fallback {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .gpd-niche-pill {
@@ -380,126 +403,6 @@
 .gpd-page-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-}
-
-/* Quote Modal */
-.gpd-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(2, 12, 44, 0.65);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 2000;
-}
-
-.gpd-modal {
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  padding: 30px 28px;
-  border-radius: 18px;
-  background-color: #ffffff;
-  box-shadow: 0 24px 60px rgba(2, 12, 44, 0.28);
-}
-
-.gpd-modal-close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  width: 32px;
-  height: 32px;
-  border: none;
-  border-radius: 50%;
-  background-color: #f1f5f9;
-  color: #0f172a;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.gpd-modal-eyebrow {
-  display: inline-block;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #ff4d1c;
-  margin-bottom: 6px;
-}
-
-.gpd-modal-title {
-  margin: 0 0 8px;
-  font-size: 22px;
-  font-weight: 700;
-  color: #091235;
-}
-
-.gpd-modal-stats {
-  margin: 0 0 20px;
-  font-size: 13.5px;
-  color: #475569;
-}
-
-.gpd-modal-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.gpd-modal-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #1e293b;
-}
-
-.gpd-modal-field input {
-  width: 100%;
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: 1px solid #cbd5e1;
-  font-family: inherit;
-  font-size: 14px;
-}
-
-.gpd-modal-field input:focus {
-  outline: none;
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.14);
-}
-
-.gpd-modal-submit {
-  margin-top: 4px;
-  padding: 13px 20px;
-  border: none;
-  border-radius: 10px;
-  background-color: #0d6efd;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 14.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.gpd-modal-submit:hover {
-  background-color: #0b5ed7;
-}
-
-.gpd-modal-success {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: #334155;
-}
-
-.gpd-modal-actions {
-  margin-top: 18px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
 }
 
 @media (max-width: 1024px) {

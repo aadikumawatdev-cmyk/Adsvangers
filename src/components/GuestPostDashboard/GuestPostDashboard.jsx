@@ -1,63 +1,386 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import defaultCsvText from './guestPostSites.csv?raw'
 import './GuestPostDashboard.css'
 
-const INVENTORY_SITES = [
-  { id: 1, domain: 'CloudsMagazine.co.uk', type: 'Guest Post', badge: 'CM', badgeBg: '#fff1f2', badgeColor: '#e11d48', da: 12, dr: 72, traffic: 14800, trafficLabel: '14.8K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 2, domain: 'OftensMagazine.com', type: 'Guest Post', badge: 'OM', badgeBg: '#ecfdf5', badgeColor: '#059669', da: 40, dr: 51, traffic: 4300, trafficLabel: '4.3K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 3, domain: 'DailycelebMagazine.com', type: 'Guest Post', badge: 'DC', badgeBg: '#f1f5f9', badgeColor: '#0f172a', da: 41, dr: 63, traffic: 5800, trafficLabel: '5.8K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 4, domain: 'PromiWelt.at', type: 'Guest Post', badge: 'PW', badgeBg: '#fef2f2', badgeColor: '#dc2626', da: 33, dr: 45, traffic: 9200, trafficLabel: '9.2K', country: 'Germany', flag: '🇩🇪', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 5, domain: 'Differro.com', type: 'Guest Post', badge: 'D', badgeBg: '#f3f4f6', badgeColor: '#1f2937', da: 54, dr: 17, traffic: 5900, trafficLabel: '5.9K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 6, domain: 'Nicklify.com', type: 'Guest Post', badge: 'N', badgeBg: '#eff6ff', badgeColor: '#1d4ed8', da: 9, dr: 50, traffic: 0, trafficLabel: '—', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 7, domain: 'Giftiixa.com', type: 'Guest Post', badge: 'G', badgeBg: '#fdf2f8', badgeColor: '#be185d', da: 10, dr: 64, traffic: 0, trafficLabel: '—', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 8, domain: 'TextzFlow.com', type: 'Guest Post', badge: 'TF', badgeBg: '#0f172a', badgeColor: '#ffffff', da: 65, dr: 67, traffic: 5700, trafficLabel: '5.7K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 9, domain: 'BlessingSuper.com', type: 'Guest Post', badge: 'BS', badgeBg: '#fefce8', badgeColor: '#854d0e', da: 58, dr: 63, traffic: 14800, trafficLabel: '14.8K', country: 'IND', flag: '🇮🇳', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 10, domain: 'NafQeen.com', type: 'Guest Post', badge: 'NQ', badgeBg: '#fffbeb', badgeColor: '#b45309', da: 61, dr: 43, traffic: 11500, trafficLabel: '11.5K', country: 'IND', flag: '🇮🇳', niche: 'Lifestyle', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 11, domain: 'AttitudeVibes.com', type: 'Guest Post', badge: 'AV', badgeBg: '#f0f9ff', badgeColor: '#0369a1', da: 55, dr: 59, traffic: 19100, trafficLabel: '19.1K', country: 'IND', flag: '🇮🇳', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 12, domain: 'UAEDiscoveries.com', type: 'Guest Post', badge: 'UD', badgeBg: '#ecfeff', badgeColor: '#0e7490', da: 53, dr: 58, traffic: 8300, trafficLabel: '8.3K', country: 'IND', flag: '🇮🇳', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 13, domain: 'Captioncates.com', type: 'Guest Post', badge: 'C', badgeBg: '#fdf2f8', badgeColor: '#db2777', da: 52, dr: 60, traffic: 1100, trafficLabel: '1.1K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 14, domain: 'UltraAiGuide.com', type: 'Guest Post', badge: 'UA', badgeBg: '#eef2ff', badgeColor: '#4338ca', da: 61, dr: 51, traffic: 648, trafficLabel: '648', country: 'IND', flag: '🇮🇳', niche: 'SaaS, AI & Tech', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 15, domain: 'OPMeasurement.com', type: 'Guest Post', badge: 'OP', badgeBg: '#f5f3ff', badgeColor: '#6d28d9', da: 59, dr: 50, traffic: 4300, trafficLabel: '4.3K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 16, domain: 'GroomFade.com', type: 'Guest Post', badge: 'GF', badgeBg: '#f3f4f6', badgeColor: '#111827', da: 58, dr: 67, traffic: 3000, trafficLabel: '3.0K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 17, domain: 'PetCalmly.com', type: 'Guest Post', badge: 'PC', badgeBg: '#fef2f2', badgeColor: '#b91c1c', da: 60, dr: 59, traffic: 180, trafficLabel: '180', country: 'USA', flag: '🇺🇸', niche: 'Pets & Animals', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 18, domain: 'SlangGrammar.com', type: 'Guest Post', badge: 'SG', badgeBg: '#eff6ff', badgeColor: '#2563eb', da: 53, dr: 50, traffic: 2100, trafficLabel: '2.1K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 19, domain: 'EspacoInvisivelFF.org', type: 'Guest Post', badge: 'EI', badgeBg: '#fef9c3', badgeColor: '#a16207', da: 14, dr: 26, traffic: 2500, trafficLabel: '2.5K', country: 'Brazil', flag: '🇧🇷', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 20, domain: 'EathsHours.com', type: 'Guest Post', badge: 'EH', badgeBg: '#ecfdf5', badgeColor: '#047857', da: 56, dr: 64, traffic: 18800, trafficLabel: '18.8K', country: 'USA', flag: '🇺🇸', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 21, domain: 'TechOrbitPulse.com', type: 'Guest Post', badge: 'TO', badgeBg: '#eff6ff', badgeColor: '#1d4ed8', da: 64, dr: 68, traffic: 22400, trafficLabel: '22.4K', country: 'USA', flag: '🇺🇸', niche: 'SaaS, AI & Tech', dofollow: '2 Links (Max)', tat: '24 Hours' },
-  { id: 22, domain: 'FinScaleDigest.co.uk', type: 'Guest Post', badge: 'FS', badgeBg: '#ecfdf5', badgeColor: '#047857', da: 58, dr: 62, traffic: 16200, trafficLabel: '16.2K', country: 'UK', flag: '🇬🇧', niche: 'Business & Finance', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 23, domain: 'GrowthMetricHub.com', type: 'Guest Post', badge: 'GM', badgeBg: '#fff7ed', badgeColor: '#c2410c', da: 51, dr: 57, traffic: 9800, trafficLabel: '9.8K', country: 'USA', flag: '🇺🇸', niche: 'Digital Marketing', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 24, domain: 'NordicTrendJournal.de', type: 'Guest Post', badge: 'NT', badgeBg: '#f1f5f9', badgeColor: '#0f172a', da: 46, dr: 54, traffic: 7400, trafficLabel: '7.4K', country: 'Germany', flag: '🇩🇪', niche: 'Business & Finance', dofollow: '1 Link (Max)', tat: '24 Hours' },
-  { id: 25, domain: 'RankForgeDaily.com', type: 'Guest Post', badge: 'RF', badgeBg: '#eef2ff', badgeColor: '#4338ca', da: 62, dr: 65, traffic: 13500, trafficLabel: '13.5K', country: 'USA', flag: '🇺🇸', niche: 'Digital Marketing', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 26, domain: 'CloudStackInsider.io', type: 'Guest Post', badge: 'CS', badgeBg: '#ecfeff', badgeColor: '#0e7490', da: 57, dr: 69, traffic: 27900, trafficLabel: '27.9K', country: 'USA', flag: '🇺🇸', niche: 'SaaS, AI & Tech', dofollow: '2 Links (Max)', tat: '24 Hours' },
-  { id: 27, domain: 'BrightWellLiving.co.uk', type: 'Guest Post', badge: 'BW', badgeBg: '#f0fdf4', badgeColor: '#15803d', da: 49, dr: 53, traffic: 8600, trafficLabel: '8.6K', country: 'UK', flag: '🇬🇧', niche: 'Health & Wellness', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 28, domain: 'DesiStartupWire.in', type: 'Guest Post', badge: 'DS', badgeBg: '#fff7ed', badgeColor: '#ea580c', da: 55, dr: 60, traffic: 15400, trafficLabel: '15.4K', country: 'IND', flag: '🇮🇳', niche: 'Business & Finance', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 29, domain: 'PawsAndTailGuide.com', type: 'Guest Post', badge: 'PT', badgeBg: '#fef2f2', badgeColor: '#dc2626', da: 44, dr: 49, traffic: 6200, trafficLabel: '6.2K', country: 'USA', flag: '🇺🇸', niche: 'Pets & Animals', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 30, domain: 'ModernVentureBrief.com', type: 'Guest Post', badge: 'MV', badgeBg: '#f5f3ff', badgeColor: '#6d28d9', da: 67, dr: 71, traffic: 31200, trafficLabel: '31.2K', country: 'USA', flag: '🇺🇸', niche: 'Business & Finance', dofollow: '2 Links (Max)', tat: '24 Hours' },
-  { id: 31, domain: 'VitalPulseJournal.com', type: 'Guest Post', badge: 'VP', badgeBg: '#ecfdf5', badgeColor: '#059669', da: 52, dr: 56, traffic: 10900, trafficLabel: '10.9K', country: 'USA', flag: '🇺🇸', niche: 'Health & Wellness', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 32, domain: 'UrbanStyleRoam.com', type: 'Guest Post', badge: 'UR', badgeBg: '#fdf2f8', badgeColor: '#be185d', da: 48, dr: 52, traffic: 7700, trafficLabel: '7.7K', country: 'UK', flag: '🇬🇧', niche: 'Lifestyle', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 33, domain: 'PromptCraftLab.ai', type: 'Guest Post', badge: 'PL', badgeBg: '#eef2ff', badgeColor: '#4f46e5', da: 59, dr: 66, traffic: 24500, trafficLabel: '24.5K', country: 'USA', flag: '🇺🇸', niche: 'SaaS, AI & Tech', dofollow: '2 Links (Max)', tat: '24 Hours' },
-  { id: 34, domain: 'LatamMarketView.com.br', type: 'Guest Post', badge: 'LM', badgeBg: '#fefce8', badgeColor: '#a16207', da: 42, dr: 47, traffic: 6900, trafficLabel: '6.9K', country: 'Brazil', flag: '🇧🇷', niche: 'General', dofollow: '2 Links (Max)', tat: 'Instant' },
-  { id: 35, domain: 'SearchSignalWeekly.com', type: 'Guest Post', badge: 'SS', badgeBg: '#eff6ff', badgeColor: '#2563eb', da: 63, dr: 68, traffic: 19600, trafficLabel: '19.6K', country: 'USA', flag: '🇺🇸', niche: 'Digital Marketing', dofollow: '2 Links (Max)', tat: 'Instant' },
+const BADGE_THEMES = [
+  { bg: '#fff1f2', color: '#e11d48' },
+  { bg: '#ecfdf5', color: '#059669' },
+  { bg: '#eff6ff', color: '#1d4ed8' },
+  { bg: '#fef2f2', color: '#dc2626' },
+  { bg: '#eef2ff', color: '#4338ca' },
+  { bg: '#f5f3ff', color: '#6d28d9' },
+  { bg: '#fffbeb', color: '#b45309' },
+  { bg: '#ecfeff', color: '#0e7490' },
+  { bg: '#fdf2f8', color: '#be185d' },
+  { bg: '#f1f5f9', color: '#0f172a' },
 ]
+
+function formatUpdatedDate(date = new Date()) {
+  const day = String(date.getDate()).padStart(2, '0')
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC']
+  const month = months[date.getMonth()]
+  const year = date.getFullYear()
+  return `${day} ${month} ${year}`
+}
+
+function getDomainMonogram(domain) {
+  const clean = domain.replace(/^www\./i, '').split('.')[0] || 'GP'
+  const caps = clean.match(/[A-Z]/g)
+  if (caps && caps.length >= 2) {
+    return `${caps[0]}${caps[1]}`
+  }
+  const letters = clean.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()
+  return (letters.slice(0, 2) || 'GP').padEnd(1, 'G')
+}
+
+function getBadgeTheme(index) {
+  return BADGE_THEMES[index % BADGE_THEMES.length]
+}
+
+function normalizeCountry(raw) {
+  const value = String(raw || '').trim()
+  if (!value) return 'USA'
+  const lower = value.toLowerCase()
+  if (lower === 'us' || lower === 'usa' || lower === 'united states' || lower === 'u.s.a') return 'USA'
+  if (lower === 'in' || lower === 'ind' || lower === 'india') return 'IND'
+  if (lower === 'uk' || lower === 'gb' || lower === 'united kingdom' || lower === 'england') return 'UK'
+  if (lower === 'de' || lower === 'deu' || lower === 'germany') return 'Germany'
+  if (lower === 'br' || lower === 'bra' || lower === 'brazil') return 'Brazil'
+  if (lower === 'ca' || lower === 'can' || lower === 'canada') return 'Canada'
+  if (lower === 'au' || lower === 'aus' || lower === 'australia') return 'Australia'
+  if (lower === 'ae' || lower === 'uae' || lower === 'united arab emirates') return 'UAE'
+  if (lower === 'fr' || lower === 'fra' || lower === 'france') return 'France'
+  return value
+}
+
+function formatTrafficNumber(num) {
+  if (!num || num <= 0) return '—'
+  if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')}M`
+  if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}K`
+  return String(num)
+}
+
+function parseTraffic(raw) {
+  const str = String(raw || '').trim()
+  if (!str || str === '-' || str === '—' || str.toLowerCase() === 'n/a') {
+    return { traffic: 0, trafficLabel: '—' }
+  }
+  const cleaned = str.replace(/,/g, '').toUpperCase()
+  const match = cleaned.match(/^([\d.]+)\s*([KMB])?$/)
+  if (!match) {
+    const digits = Number(cleaned.replace(/[^\d.]/g, ''))
+    if (!Number.isFinite(digits) || digits <= 0) {
+      return { traffic: 0, trafficLabel: '—' }
+    }
+    return { traffic: Math.round(digits), trafficLabel: formatTrafficNumber(digits) }
+  }
+
+  let num = parseFloat(match[1])
+  const unit = match[2]
+  if (unit === 'K') num *= 1000
+  else if (unit === 'M') num *= 1000000
+  else if (unit === 'B') num *= 1000000000
+
+  const numericTraffic = Math.round(num)
+  return {
+    traffic: numericTraffic,
+    trafficLabel: formatTrafficNumber(numericTraffic),
+  }
+}
+
+function parseMetricNumber(raw) {
+  const n = parseInt(String(raw || '').replace(/[^\d]/g, ''), 10)
+  if (!Number.isFinite(n)) return 0
+  return Math.max(0, Math.min(100, n))
+}
+
+function cleanDomainName(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/^www\./i, '')
+    .split('/')[0]
+    .trim()
+}
+
+function parseCsvMatrix(text) {
+  const cleanText = String(text || '').replace(/^\uFEFF/, '')
+  const rows = []
+  let row = []
+  let field = ''
+  let inQuotes = false
+
+  for (let i = 0; i < cleanText.length; i += 1) {
+    const char = cleanText[i]
+    const nextChar = cleanText[i + 1]
+
+    if (inQuotes) {
+      if (char === '"' && nextChar === '"') {
+        field += '"'
+        i += 1
+      } else if (char === '"') {
+        inQuotes = false
+      } else {
+        field += char
+      }
+    } else if (char === '"') {
+      inQuotes = true
+    } else if (char === ',') {
+      row.push(field.trim())
+      field = ''
+    } else if (char === '\r' && nextChar === '\n') {
+      row.push(field.trim())
+      rows.push(row)
+      row = []
+      field = ''
+      i += 1
+    } else if (char === '\n' || char === '\r') {
+      row.push(field.trim())
+      rows.push(row)
+      row = []
+      field = ''
+    } else {
+      field += char
+    }
+  }
+
+  if (field.length > 0 || row.length > 0) {
+    row.push(field.trim())
+    rows.push(row)
+  }
+
+  return rows.filter((r) => r.some((cell) => cell !== ''))
+}
+
+function findColumnIndex(headers, aliases) {
+  return headers.findIndex((header) =>
+    aliases.includes(header.toLowerCase().replace(/[_-]+/g, ' ').trim())
+  )
+}
+
+export function parseCsvToInventory(csvText) {
+  const matrix = parseCsvMatrix(csvText)
+  if (matrix.length < 2) return []
+
+  const headers = matrix[0]
+  const domainIdx = findColumnIndex(headers, [
+    'website',
+    'domain',
+    'site',
+    'url',
+    'site url',
+    'website url',
+    'blog',
+    'websites',
+  ])
+  if (domainIdx === -1) return []
+
+  const typeIdx = findColumnIndex(headers, ['type', 'placement', 'link type', 'category type'])
+  const daIdx = findColumnIndex(headers, ['da', 'moz da', 'domain authority'])
+  const drIdx = findColumnIndex(headers, ['dr', 'ahrefs dr', 'domain rating'])
+  const trafficIdx = findColumnIndex(headers, ['traffic', 'organic traffic', 'monthly traffic', 'ahrefs traffic'])
+  const countryIdx = findColumnIndex(headers, ['country', 'geo', 'location', 'region'])
+  const nicheIdx = findColumnIndex(headers, ['niche', 'category', 'topic', 'niches'])
+  const dofollowIdx = findColumnIndex(headers, ['dofollow', 'links', 'max links', 'link'])
+  const tatIdx = findColumnIndex(headers, ['tat', 'turnaround', 'delivery', 'delivery time'])
+
+  const parsed = []
+  for (let i = 1; i < matrix.length; i += 1) {
+    const row = matrix[i]
+    const domain = cleanDomainName(row[domainIdx])
+    if (!domain) continue
+
+    const theme = getBadgeTheme(parsed.length)
+    const { traffic, trafficLabel } = parseTraffic(
+      trafficIdx !== -1 ? row[trafficIdx] : ''
+    )
+
+    parsed.push({
+      id: parsed.length + 1,
+      domain,
+      type: (typeIdx !== -1 && row[typeIdx]) || 'Guest Post',
+      badge: getDomainMonogram(domain),
+      badgeBg: theme.bg,
+      badgeColor: theme.color,
+      da: daIdx !== -1 ? parseMetricNumber(row[daIdx]) : 0,
+      dr: drIdx !== -1 ? parseMetricNumber(row[drIdx]) : 0,
+      traffic,
+      trafficLabel,
+      country: normalizeCountry(countryIdx !== -1 ? row[countryIdx] : 'USA'),
+      niche: (nicheIdx !== -1 && row[nicheIdx]) || 'General',
+      dofollow: (dofollowIdx !== -1 && row[dofollowIdx]) || '2 Links (Max)',
+      tat: (tatIdx !== -1 && row[tatIdx]) || 'Instant',
+    })
+  }
+
+  return parsed
+}
+
+function CountryFlag({ country }) {
+  if (country === 'USA') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#ffffff" />
+        <rect y="0" width="24" height="1.23" fill="#b22234" />
+        <rect y="2.46" width="24" height="1.23" fill="#b22234" />
+        <rect y="4.92" width="24" height="1.23" fill="#b22234" />
+        <rect y="7.38" width="24" height="1.23" fill="#b22234" />
+        <rect y="9.84" width="24" height="1.23" fill="#b22234" />
+        <rect y="12.3" width="24" height="1.23" fill="#b22234" />
+        <rect y="14.77" width="24" height="1.23" fill="#b22234" />
+        <rect width="10.5" height="8.6" fill="#3c3b6e" />
+        <circle cx="2.5" cy="2.2" r="0.55" fill="#ffffff" />
+        <circle cx="5.2" cy="2.2" r="0.55" fill="#ffffff" />
+        <circle cx="7.9" cy="2.2" r="0.55" fill="#ffffff" />
+        <circle cx="3.8" cy="4.3" r="0.55" fill="#ffffff" />
+        <circle cx="6.6" cy="4.3" r="0.55" fill="#ffffff" />
+        <circle cx="2.5" cy="6.4" r="0.55" fill="#ffffff" />
+        <circle cx="5.2" cy="6.4" r="0.55" fill="#ffffff" />
+        <circle cx="7.9" cy="6.4" r="0.55" fill="#ffffff" />
+      </svg>
+    )
+  }
+
+  if (country === 'IND') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect y="0" width="24" height="5.33" fill="#ff9933" />
+        <rect y="5.33" width="24" height="5.34" fill="#ffffff" />
+        <rect y="10.67" width="24" height="5.33" fill="#138808" />
+        <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" strokeWidth="0.9" />
+        <circle cx="12" cy="8" r="0.55" fill="#000080" />
+      </svg>
+    )
+  }
+
+  if (country === 'Germany') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect y="0" width="24" height="5.33" fill="#111827" />
+        <rect y="5.33" width="24" height="5.34" fill="#dd0000" />
+        <rect y="10.67" width="24" height="5.33" fill="#ffce00" />
+      </svg>
+    )
+  }
+
+  if (country === 'UK') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#012169" />
+        <path d="M0 0 L24 16 M24 0 L0 16" stroke="#ffffff" strokeWidth="3.2" />
+        <path d="M0 0 L24 16 M24 0 L0 16" stroke="#c8102e" strokeWidth="1.6" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#ffffff" strokeWidth="4.6" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#c8102e" strokeWidth="2.6" />
+      </svg>
+    )
+  }
+
+  if (country === 'Brazil') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#009c3b" />
+        <polygon points="12,2 21,8 12,14 3,8" fill="#ffdf00" />
+        <circle cx="12" cy="8" r="3.2" fill="#002776" />
+        <path d="M9.1 7.6 Q12 6.8 14.9 8.5" fill="none" stroke="#ffffff" strokeWidth="0.7" />
+      </svg>
+    )
+  }
+
+  if (country === 'Canada') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#ffffff" />
+        <rect x="0" width="6" height="16" fill="#d80621" />
+        <rect x="18" width="6" height="16" fill="#d80621" />
+        <polygon points="12,3.5 13.3,6.5 15.8,6 14.2,8.4 15.5,10 12.6,9.8 12,12.8 11.4,9.8 8.5,10 9.8,8.4 8.2,6 10.7,6.5" fill="#d80621" />
+      </svg>
+    )
+  }
+
+  if (country === 'UAE') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect y="0" width="24" height="5.33" fill="#00732f" />
+        <rect y="5.33" width="24" height="5.34" fill="#ffffff" />
+        <rect y="10.67" width="24" height="5.33" fill="#111827" />
+        <rect x="0" width="6.5" height="16" fill="#ff0000" />
+      </svg>
+    )
+  }
+
+  if (country === 'France') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect x="0" width="8" height="16" fill="#002395" />
+        <rect x="8" width="8" height="16" fill="#ffffff" />
+        <rect x="16" width="8" height="16" fill="#ed2939" />
+      </svg>
+    )
+  }
+
+  if (country === 'Australia') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#012169" />
+        <rect width="11" height="8" fill="#012169" />
+        <path d="M0 0 L11 8 M11 0 L0 8" stroke="#ffffff" strokeWidth="1.5" />
+        <path d="M5.5 0 V8 M0 4 H11" stroke="#ffffff" strokeWidth="2.2" />
+        <path d="M5.5 0 V8 M0 4 H11" stroke="#c8102e" strokeWidth="1.2" />
+        <circle cx="18" cy="4" r="1" fill="#ffffff" />
+        <circle cx="20" cy="8" r="1" fill="#ffffff" />
+        <circle cx="17" cy="12" r="1" fill="#ffffff" />
+        <circle cx="6" cy="12" r="1.3" fill="#ffffff" />
+      </svg>
+    )
+  }
+
+  const code = String(country || 'GL')
+    .replace(/[^a-zA-Z]/g, '')
+    .slice(0, 2)
+    .toUpperCase() || 'GL'
+
+  return (
+    <span className="gpd-country-fallback" aria-hidden="true">
+      {code}
+    </span>
+  )
+}
 
 const ITEMS_PER_PAGE = 20
 
-const COUNTRIES = ['All Countries', ...new Set(INVENTORY_SITES.map((item) => item.country))]
-const NICHES = ['All Niches', ...new Set(INVENTORY_SITES.map((item) => item.niche))]
-
-export default function GuestPostDashboard({ onNavigate }) {
+export default function GuestPostDashboard({ onNavigate, csvText = defaultCsvText }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCountry, setSelectedCountry] = useState('All Countries')
   const [selectedNiche, setSelectedNiche] = useState('All Niches')
   const [sortBy, setSortBy] = useState('default')
   const [currentPage, setCurrentPage] = useState(1)
-  const [quoteSite, setQuoteSite] = useState(null)
-  const [quoteForm, setQuoteForm] = useState({ name: '', email: '', targetUrl: '' })
-  const [quoteSubmitted, setQuoteSubmitted] = useState(false)
+  const [updatedDate, setUpdatedDate] = useState(() => formatUpdatedDate())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const nextDate = formatUpdatedDate()
+      setUpdatedDate((prev) => (prev === nextDate ? prev : nextDate))
+    }, 60000)
+
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const inventorySites = useMemo(() => parseCsvToInventory(csvText), [csvText])
+
+  const countries = useMemo(
+    () => ['All Countries', ...new Set(inventorySites.map((item) => item.country))],
+    [inventorySites]
+  )
+
+  const niches = useMemo(
+    () => ['All Niches', ...new Set(inventorySites.map((item) => item.niche))],
+    [inventorySites]
+  )
 
   const filteredSites = useMemo(() => {
     const query = searchQuery.trim().toLowerCase()
 
-    let list = INVENTORY_SITES.filter((site) => {
+    let list = inventorySites.filter((site) => {
       if (
         query &&
         !site.domain.toLowerCase().includes(query) &&
@@ -86,7 +409,7 @@ export default function GuestPostDashboard({ onNavigate }) {
     }
 
     return list
-  }, [searchQuery, selectedCountry, selectedNiche, sortBy])
+  }, [inventorySites, searchQuery, selectedCountry, selectedNiche, sortBy])
 
   const totalPages = Math.max(1, Math.ceil(filteredSites.length / ITEMS_PER_PAGE))
   const safePage = Math.min(currentPage, totalPages)
@@ -96,7 +419,7 @@ export default function GuestPostDashboard({ onNavigate }) {
     return filteredSites.slice(start, start + ITEMS_PER_PAGE)
   }, [filteredSites, safePage])
 
-  function handleReset() {
+  function handleResetFilters() {
     setSearchQuery('')
     setSelectedCountry('All Countries')
     setSelectedNiche('All Niches')
@@ -104,16 +427,27 @@ export default function GuestPostDashboard({ onNavigate }) {
     setCurrentPage(1)
   }
 
-  function handleOpenQuote(site) {
-    setQuoteSite(site)
-    setQuoteSubmitted(false)
-    setQuoteForm({ name: '', email: '', targetUrl: '' })
-  }
+  function handleRequestPrice(site) {
+    try {
+      window.sessionStorage.setItem(
+        'adsvangers_quote_site',
+        JSON.stringify({
+          domain: site.domain,
+          da: site.da,
+          dr: site.dr,
+          traffic: site.trafficLabel,
+          niche: site.niche,
+        })
+      )
+    } catch {
+      // Ignore storage errors
+    }
 
-  function handleQuoteSubmit(event) {
-    event.preventDefault()
-    if (!quoteForm.name.trim() || !quoteForm.email.trim()) return
-    setQuoteSubmitted(true)
+    if (onNavigate) {
+      onNavigate('contact')
+    } else {
+      window.location.hash = 'contact'
+    }
   }
 
   return (
@@ -150,7 +484,7 @@ export default function GuestPostDashboard({ onNavigate }) {
               className="gpd-select"
               aria-label="Filter by country"
             >
-              {COUNTRIES.map((country) => (
+              {countries.map((country) => (
                 <option key={country} value={country}>
                   {country}
                 </option>
@@ -166,7 +500,7 @@ export default function GuestPostDashboard({ onNavigate }) {
               className="gpd-select"
               aria-label="Filter by niche"
             >
-              {NICHES.map((niche) => (
+              {niches.map((niche) => (
                 <option key={niche} value={niche}>
                   {niche}
                 </option>
@@ -189,7 +523,7 @@ export default function GuestPostDashboard({ onNavigate }) {
               <option value="az">Domain: A–Z</option>
             </select>
 
-            <button type="button" className="gpd-reset-btn" onClick={handleReset}>
+            <button type="button" className="gpd-reset-btn" onClick={handleResetFilters}>
               Reset
             </button>
           </div>
@@ -208,7 +542,7 @@ export default function GuestPostDashboard({ onNavigate }) {
               <span>
                 SEO METRICS: <strong>MOZ DA</strong> &bull;{' '}
                 <strong>AHREFS DR &amp; ORGANIC TRAFFIC</strong> &bull; UPDATED{' '}
-                <strong className="gpd-metrics-date">09 DEC 2026</strong>
+                <strong className="gpd-metrics-date">{updatedDate}</strong>
               </span>
             </div>
           </div>
@@ -234,7 +568,7 @@ export default function GuestPostDashboard({ onNavigate }) {
                   visibleSites.map((site, idx) => {
                     const rowNumber = (safePage - 1) * ITEMS_PER_PAGE + idx + 1
                     return (
-                      <tr key={site.id}>
+                      <tr key={`${site.id}-${site.domain}`}>
                         <td className="gpd-col-num">{rowNumber}</td>
                         <td>
                           <div className="gpd-site-cell">
@@ -279,7 +613,7 @@ export default function GuestPostDashboard({ onNavigate }) {
                         <td className="gpd-col-traffic">{site.trafficLabel}</td>
                         <td>
                           <span className="gpd-country-cell">
-                            <span aria-hidden="true">{site.flag}</span>
+                            <CountryFlag country={site.country} />
                             <span>{site.country}</span>
                           </span>
                         </td>
@@ -292,7 +626,7 @@ export default function GuestPostDashboard({ onNavigate }) {
                           <button
                             type="button"
                             className="gpd-request-btn"
-                            onClick={() => handleOpenQuote(site)}
+                            onClick={() => handleRequestPrice(site)}
                           >
                             REQUEST PRICE
                           </button>
@@ -307,11 +641,11 @@ export default function GuestPostDashboard({ onNavigate }) {
                       <button
                         type="button"
                         className="gpd-empty-reset"
-                        onClick={handleReset}
+                        onClick={handleResetFilters}
                       >
                         Reset
                       </button>{' '}
-                      to view all 35 sites.
+                      to view all {inventorySites.length} sites.
                     </td>
                   </tr>
                 )}
@@ -358,110 +692,6 @@ export default function GuestPostDashboard({ onNavigate }) {
           </nav>
         )}
       </div>
-
-      {quoteSite && (
-        <div
-          className="gpd-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Request price for ${quoteSite.domain}`}
-          onClick={() => setQuoteSite(null)}
-        >
-          <div className="gpd-modal" onClick={(event) => event.stopPropagation()}>
-            <button
-              type="button"
-              className="gpd-modal-close"
-              aria-label="Close modal"
-              onClick={() => setQuoteSite(null)}
-            >
-              &times;
-            </button>
-
-            <span className="gpd-modal-eyebrow">GUEST POST QUOTE</span>
-            <h3 className="gpd-modal-title">{quoteSite.domain}</h3>
-            <p className="gpd-modal-stats">
-              DA: <strong>{quoteSite.da}</strong> &bull; DR:{' '}
-              <strong>{quoteSite.dr}</strong> &bull; Traffic:{' '}
-              <strong>{quoteSite.trafficLabel}</strong> &bull; {quoteSite.dofollow}
-            </p>
-
-            {quoteSubmitted ? (
-              <div className="gpd-modal-success" role="status">
-                <p>
-                  Thank you, <strong>{quoteForm.name}</strong>! Your price request
-                  for <strong>{quoteSite.domain}</strong> has been received. Our
-                  team will reply to <strong>{quoteForm.email}</strong> shortly.
-                </p>
-                <div className="gpd-modal-actions">
-                  <button
-                    type="button"
-                    className="gpd-request-btn"
-                    onClick={() => setQuoteSite(null)}
-                  >
-                    Back to Inventory
-                  </button>
-                  {onNavigate && (
-                    <button
-                      type="button"
-                      className="gpd-reset-btn"
-                      onClick={() => onNavigate('contact')}
-                    >
-                      Open Contact Page
-                    </button>
-                  )}
-                </div>
-              </div>
-            ) : (
-              <form className="gpd-modal-form" onSubmit={handleQuoteSubmit}>
-                <label className="gpd-modal-field">
-                  <span>Your Name *</span>
-                  <input
-                    type="text"
-                    required
-                    value={quoteForm.name}
-                    onChange={(event) =>
-                      setQuoteForm((prev) => ({ ...prev, name: event.target.value }))
-                    }
-                    placeholder="John Doe"
-                  />
-                </label>
-
-                <label className="gpd-modal-field">
-                  <span>Email Address *</span>
-                  <input
-                    type="email"
-                    required
-                    value={quoteForm.email}
-                    onChange={(event) =>
-                      setQuoteForm((prev) => ({ ...prev, email: event.target.value }))
-                    }
-                    placeholder="you@company.com"
-                  />
-                </label>
-
-                <label className="gpd-modal-field">
-                  <span>Target Website / Anchor URL</span>
-                  <input
-                    type="url"
-                    value={quoteForm.targetUrl}
-                    onChange={(event) =>
-                      setQuoteForm((prev) => ({
-                        ...prev,
-                        targetUrl: event.target.value,
-                      }))
-                    }
-                    placeholder="https://yourdomain.com/service"
-                  />
-                </label>
-
-                <button type="submit" className="gpd-modal-submit">
-                  Send Price Request
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
     </section>
   )
 }

@@ -56,14 +56,51 @@ const SEO_OVERVIEW_CARDS = [
   },
 ]
 
-function Contact() {
-  const [userType, setUserType] = useState('buyer')
-  const [formData, setFormData] = useState({
+function getInitialQuoteState() {
+  try {
+    const raw = window.sessionStorage.getItem('adsvangers_quote_site')
+    if (raw) {
+      window.sessionStorage.removeItem('adsvangers_quote_site')
+      const site = JSON.parse(raw)
+      if (site?.domain) {
+        return {
+          name: '',
+          email: '',
+          service: 'Guest Post Placements',
+          message: `Hi AdsVangers team, I would like to request the guest post price for ${site.domain} (DA: ${site.da}, DR: ${site.dr}, Traffic: ${site.traffic}, Niche: ${site.niche}).`,
+        }
+      }
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+
+  return {
     name: '',
     email: '',
     service: ROLE_OPTIONS[0].services[0],
     message: '',
-  })
+  }
+}
+
+function buildMailtoUrl(roleLabel, data) {
+  const subject = `[AdsVangers Inquiry - ${roleLabel}] ${data.service}`
+  const body = [
+    `Inquiry Type: ${roleLabel}`,
+    `Full Name: ${data.name.trim()}`,
+    `Email Address: ${data.email.trim()}`,
+    `Service: ${data.service}`,
+    '',
+    'Message:',
+    data.message.trim(),
+  ].join('\n')
+
+  return `mailto:Nidhi@adsvangers.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}
+
+function Contact() {
+  const [userType, setUserType] = useState('buyer')
+  const [formData, setFormData] = useState(getInitialQuoteState)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState('')
 
@@ -93,8 +130,11 @@ function Contact() {
       setError('Please fill in your name, email, and message.')
       return
     }
+
+    const mailtoUrl = buildMailtoUrl(activeRole.label, formData)
     setSubmitted(true)
     setError('')
+    window.location.href = mailtoUrl
   }
 
   function handleReset() {
@@ -226,6 +266,78 @@ function Contact() {
                 </div>
               </div>
             </div>
+
+            <div className="contact-social-grid" aria-label="Social media channels">
+              <a
+                href="https://wa.me/916377235472"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-social-btn contact-social-btn--whatsapp"
+              >
+                <span className="contact-social-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.88 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                  </svg>
+                </span>
+                <span className="contact-social-meta">
+                  <span className="contact-social-name">WhatsApp</span>
+                  <span className="contact-social-sub">Chat Now</span>
+                </span>
+              </a>
+
+              <a
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-social-btn contact-social-btn--twitter"
+              >
+                <span className="contact-social-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22.162 5.656a8.384 8.384 0 0 1-2.402.658A4.196 4.196 0 0 0 21.6 4c-.82.488-1.719.83-2.656 1.015a4.182 4.182 0 0 0-7.126 3.814 11.874 11.874 0 0 1-8.62-4.37 4.168 4.168 0 0 0-.566 2.103c0 1.45.738 2.731 1.86 3.481a4.168 4.168 0 0 1-1.894-.523v.052a4.185 4.185 0 0 0 3.355 4.101 4.21 4.21 0 0 1-1.89.072A4.185 4.185 0 0 0 7.97 16.65a8.394 8.394 0 0 1-6.191 1.732 11.83 11.83 0 0 0 6.41 1.88c7.693 0 11.9-6.373 11.9-11.9 0-.18-.005-.362-.013-.54a8.496 8.496 0 0 0 2.087-2.165Z" />
+                  </svg>
+                </span>
+                <span className="contact-social-meta">
+                  <span className="contact-social-name">Twitter</span>
+                  <span className="contact-social-sub">Follow Updates</span>
+                </span>
+              </a>
+
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-social-btn contact-social-btn--instagram"
+              >
+                <span className="contact-social-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="2" />
+                    <circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" />
+                  </svg>
+                </span>
+                <span className="contact-social-meta">
+                  <span className="contact-social-name">Instagram</span>
+                  <span className="contact-social-sub">Follow Brand</span>
+                </span>
+              </a>
+
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-social-btn contact-social-btn--linkedin"
+              >
+                <span className="contact-social-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
+                  </svg>
+                </span>
+                <span className="contact-social-meta">
+                  <span className="contact-social-name">LinkedIn</span>
+                  <span className="contact-social-sub">Connect Now</span>
+                </span>
+              </a>
+            </div>
           </div>
 
           <div className="contact-form-card">
@@ -279,13 +391,21 @@ function Contact() {
                   <strong>{formData.service}</strong> and will reply to{' '}
                   <strong>{formData.email}</strong> shortly.
                 </p>
-                <button
-                  type="button"
-                  className="contact-submit-btn"
-                  onClick={handleReset}
-                >
-                  Send Another Message
-                </button>
+                <div className="contact-success-actions">
+                  <a
+                    href={buildMailtoUrl(activeRole.label, formData)}
+                    className="contact-submit-btn contact-mailto-link"
+                  >
+                    Open Email Draft
+                  </a>
+                  <button
+                    type="button"
+                    className="contact-submit-btn contact-reset-btn"
+                    onClick={handleReset}
+                  >
+                    Send Another Message
+                  </button>
+                </div>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit} noValidate>
