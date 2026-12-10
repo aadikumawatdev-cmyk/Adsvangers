@@ -6,6 +6,8 @@ import Contact from './pages/Contact/Contact'
 import Services from './pages/Services/Services'
 import Blog from './pages/Blog/Blog'
 import PressRelease from './pages/PressRelease/PressRelease'
+import Admin from './pages/Admin/Admin'
+import { trackVisit } from './utils/adminStore'
 import GuestPost from './pages/GuestPost/GuestPost'
 import Terms from './pages/Terms/Terms'
 import Privacy from './pages/Privacy/Privacy'
@@ -22,6 +24,7 @@ function getPageFromPath() {
   if (path === '/blog' || hash === '#blog') return 'blog'
   if (path === '/press-release' || hash === '#press-release') return 'press-release'
   if (path === '/guest-post' || hash === '#guest-post') return 'guest-post'
+  if (path === '/admin' || hash === '#admin') return 'admin'
   if (path === '/contact' || hash === '#contact') return 'contact'
   if (path === '/terms' || hash === '#terms') return 'terms'
   if (path === '/privacy' || hash === '#privacy') return 'privacy'
@@ -44,6 +47,10 @@ function App() {
       window.removeEventListener('popstate', handlePopState)
     }
   }, [])
+
+  useEffect(() => {
+    trackVisit(activePage)
+  }, [activePage])
 
   function handleNavigate(page) {
     const targetPath = page === 'home' ? '/' : `/${page}`
@@ -75,6 +82,10 @@ function App() {
 
     if (activePage === 'press-release') {
       return <PressRelease onNavigate={handleNavigate} />
+    }
+
+    if (activePage === 'admin') {
+      return <Admin onNavigate={handleNavigate} />
     }
 
     if (activePage === 'guest-post') {
