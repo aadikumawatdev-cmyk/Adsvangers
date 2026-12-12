@@ -95,7 +95,7 @@ function buildMailtoUrl(roleLabel, data) {
     data.message.trim(),
   ].join('\n')
 
-  return `mailto:Nidhi@adsvangers.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  return `mailto:ramavtarr45546@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 function Contact() {
