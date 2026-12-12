@@ -1,9 +1,12 @@
 
 import { useEffect, useMemo, useState } from 'react'
-import { supabase } from './lib/supabase'
+import { supabase } from "../../lib/supabase"
 import brandLogo from '../../images/Brand_logo.png'
 import CsvImport from '../../components/CsvImport'
 import './Admin.css'
+
+const ADMIN_LOGIN_USERNAME = 'admin'
+const ADMIN_LOGIN_EMAIL = 'ramavtarr45546@gmail.com'
 
 const DEFAULT_CSV_SITES = []
 
@@ -43,7 +46,7 @@ export default function Admin({ onNavigate }) {
   const [session, setSession] = useState(null)
   const [authLoading, setAuthLoading] = useState(true)
 
-  const [loginEmail, setLoginEmail] = useState('')
+  const [loginUsername, setLoginUsername] = useState('')
   const [loginPass, setLoginPass] = useState('')
   const [loginError, setLoginError] = useState('')
 
@@ -86,13 +89,18 @@ export default function Admin({ onNavigate }) {
     }
   }, [])
 
-  // SUPABASE LOGIN
+  // SUPABASE LOGIN USING USERNAME
   const handleLogin = async (e) => {
     e.preventDefault()
     setLoginError('')
 
+    if (loginUsername.trim().toLowerCase() !== ADMIN_LOGIN_USERNAME) {
+      setLoginError('Invalid admin username.')
+      return
+    }
+
     const { error } = await supabase.auth.signInWithPassword({
-      email: loginEmail.trim(),
+      email: ADMIN_LOGIN_EMAIL,
       password: loginPass,
     })
 
@@ -100,6 +108,7 @@ export default function Admin({ onNavigate }) {
       setLoginError(error.message)
     } else {
       setLoginPass('')
+      setLoginUsername('')
     }
   }
 
@@ -114,15 +123,87 @@ export default function Admin({ onNavigate }) {
     }
   }
 
-  // CSV DATA
-  const [csvSites, setCsvSites] = useState(() => {
-    try {
-      const saved = localStorage.getItem('adsvangers_csv_sites')
-      return saved ? JSON.parse(saved) : DEFAULT_CSV_SITES
-    } catch {
-      return DEFAULT_CSV_SITES
+  // CSV DATA FROM SUPABASE
+  const [csvSites, setCsvSites] = useState(DEFAULT_CSV_SITES)
+  const [csvLoading, setCsvLoading] = useState(false)
+  const [csvError, setCsvError] = useState('')
+
+  // AUTOMATIC CSV REFRESH TRIGGER
+  const [csvRefreshKey, setCsvRefreshKey] = useState(0)
+
+  // REFRESH AFTER CSV IMPORT
+  const handleCsvImportComplete = () => {
+    setCsvRefreshKey((prev) => prev + 1)
+  }
+
+  // FETCH WEBSITES FROM SUPABASE
+  useEffect(() => {
+    if (!session) {
+      setCsvSites([])
+      return
     }
-  })
+
+    let mounted = true
+
+    async function fetchCsvSites() {
+      setCsvLoading(true)
+      setCsvError('')
+
+      const { data, error } = await supabase
+        .from('websites')
+        .select('*')
+        .order('domain', { ascending: true })
+
+      if (!mounted) return
+
+      if (error) {
+        setCsvError(error.message)
+        setCsvLoading(false)
+        return
+      }
+
+      // PRESERVE EXISTING SEO INVENTORY STATUS
+      let savedStatuses = {}
+
+      try {
+        const saved = localStorage.getItem('adsvangers_csv_sites')
+        const savedSites = saved ? JSON.parse(saved) : []
+
+        savedStatuses = Object.fromEntries(
+          savedSites.map((site) => [
+            String(site.domain || '').toLowerCase(),
+            site.status,
+          ])
+        )
+      } catch {
+        savedStatuses = {}
+      }
+
+      // DATABASE COLUMNS TO ADMIN PANEL COLUMNS
+      const formattedSites = (data || []).map((site) => ({
+        ...site,
+        id: site.id ?? site.domain,
+        domain: site.domain,
+        da: site.da ?? 0,
+        dr: site.domain_rating ?? 0,
+        traffic: site.organic_traffic ?? 0,
+        country: site.country ?? '',
+        status:
+          savedStatuses[String(site.domain || '').toLowerCase()] ??
+          site.status ??
+          'Active',
+      }))
+
+      setCsvSites(formattedSites)
+      setCsvLoading(false)
+    }
+
+    fetchCsvSites()
+
+    return () => {
+      mounted = false
+    }
+  }, [session, csvRefreshKey])
 
   // USERS
   const [users, setUsers] = useState(DEFAULT_USERS)
@@ -329,12 +410,13 @@ export default function Admin({ onNavigate }) {
           )}
 
           <label className="admin-login__label">
-            Admin Email
+            Username
             <input
-              type="email"
-              value={loginEmail}
-              onChange={(e) => setLoginEmail(e.target.value)}
-              placeholder="Enter admin email"
+              type="text"
+              value={loginUsername}
+              onChange={(e) => setLoginUsername(e.target.value)}
+              placeholder="Enter username"
+              autoComplete="username"
               required
             />
           </label>
@@ -346,6 +428,7 @@ export default function Admin({ onNavigate }) {
               value={loginPass}
               onChange={(e) => setLoginPass(e.target.value)}
               placeholder="Enter password"
+              autoComplete="current-password"
               required
             />
           </label>
@@ -379,8 +462,7 @@ export default function Admin({ onNavigate }) {
             <button
               key={tab.id}
               type="button"
-              className={`admin-sidebar__link ${activeTab === tab.id ? 'is-active' : ''
-                }`}
+              className={`admin-sidebar__link ${activeTab === tab.id ? 'is-active' : ''}`}
               onClick={() => setActiveTab(tab.id)}
             >
               {tab.label}
@@ -524,13 +606,7 @@ export default function Admin({ onNavigate }) {
                     aria-label="Website visits chart"
                   >
                     <defs>
-                      <linearGradient
-                        id="visitGrad"
-                        x1="0"
-                        y1="0"
-                        x2="0"
-                        y2="1"
-                      >
+                      <linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#ff4500" stopOpacity="0.35" />
                         <stop offset="100%" stopColor="#ff4500" stopOpacity="0" />
                       </linearGradient>
@@ -619,10 +695,7 @@ export default function Admin({ onNavigate }) {
                           <td>{site.dr}</td>
                           <td>{site.traffic}</td>
                           <td>
-                            <span className={`admin-status ${site.status === 'Active'
-                              ? 'admin-status--active'
-                              : 'admin-status--pending'
-                              }`}>
+                            <span className={`admin-status ${site.status === 'Active' ? 'admin-status--active' : 'admin-status--pending'}`}>
                               {site.status}
                             </span>
                           </td>
@@ -671,10 +744,20 @@ export default function Admin({ onNavigate }) {
               </div>
 
               <div style={{ marginTop: '20px', marginBottom: '25px' }}>
-                <CsvImport />
+                <CsvImport onImportComplete={handleCsvImportComplete} />
               </div>
 
               <h3>Imported Websites</h3>
+
+              {csvLoading && (
+                <p>Loading websites from Supabase...</p>
+              )}
+
+              {csvError && (
+                <p style={{ color: 'red' }}>
+                  Supabase Error: {csvError}
+                </p>
+              )}
 
               <div style={{ overflowX: 'auto' }}>
                 <table className="admin-table">
@@ -702,11 +785,13 @@ export default function Admin({ onNavigate }) {
                         </tr>
                       ))
                     ) : (
-                      <tr>
-                        <td colSpan="6" style={{ textAlign: 'center' }}>
-                          No websites available yet.
-                        </td>
-                      </tr>
+                      !csvLoading && (
+                        <tr>
+                          <td colSpan="6" style={{ textAlign: 'center' }}>
+                            No websites available yet.
+                          </td>
+                        </tr>
+                      )
                     )}
                   </tbody>
                 </table>
@@ -722,7 +807,7 @@ export default function Admin({ onNavigate }) {
               </div>
 
               <div style={{ marginBottom: '25px' }}>
-                <CsvImport />
+                <CsvImport onImportComplete={handleCsvImportComplete} />
               </div>
 
               <form className="admin-inline-form" onSubmit={handleAddSection}>
@@ -772,9 +857,7 @@ export default function Admin({ onNavigate }) {
                         <button
                           type="button"
                           className="admin-link-btn"
-                          onClick={() =>
-                            setSections((p) => p.filter((x) => x.id !== sec.id))
-                          }
+                          onClick={() => setSections((p) => p.filter((x) => x.id !== sec.id))}
                         >
                           Delete
                         </button>
@@ -839,9 +922,7 @@ export default function Admin({ onNavigate }) {
                         <button
                           type="button"
                           className="admin-link-btn"
-                          onClick={() =>
-                            setUsers((p) => p.filter((x) => x.id !== u.id))
-                          }
+                          onClick={() => setUsers((p) => p.filter((x) => x.id !== u.id))}
                         >
                           Delete
                         </button>
@@ -941,10 +1022,7 @@ export default function Admin({ onNavigate }) {
                       <td>{site.traffic}</td>
                       <td>{site.country}</td>
                       <td>
-                        <span className={`admin-status ${site.status === 'Active'
-                          ? 'admin-status--active'
-                          : 'admin-status--pending'
-                          }`}>
+                        <span className={`admin-status ${site.status === 'Active' ? 'admin-status--active' : 'admin-status--pending'}`}>
                           {site.status}
                         </span>
                       </td>

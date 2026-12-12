@@ -8,22 +8,42 @@ function cleanNumber(value) {
         return null;
     }
 
-    const cleaned = String(value).replace(/,/g, "").trim();
+    const cleaned = String(value)
+        .replace(/,/g, "")
+        .trim()
+        .toUpperCase();
 
-    if (!cleaned) return null;
+    if (!cleaned || ["-", "N/A"].includes(cleaned)) {
+        return null;
+    }
 
-    const number = Number(cleaned);
-    return Number.isFinite(number) ? number : null;
+    const match = cleaned.match(
+        /^([+-]?(?:\d+\.?\d*|\.\d+))\s*([KMB])?\+?$/
+    );
+
+    if (!match) return null;
+
+    const number = Number(match[1]);
+
+    if (!Number.isFinite(number)) return null;
+
+    const multiplier = {
+        K: 1000,
+        M: 1000000,
+        B: 1000000000,
+    };
+
+    return number * (multiplier[match[2]] || 1);
 }
 
 function normalizeHeader(header) {
-    return String(header).toLowerCase().replace(/[^a-z0-9]/g, "");
+    return String(header)
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
 }
 
 function getValue(row, possibleHeaders) {
-    const headers = Object.keys(row);
-
-    for (const header of headers) {
+    for (const header of Object.keys(row)) {
         if (possibleHeaders.includes(normalizeHeader(header))) {
             return row[header];
         }
@@ -32,7 +52,7 @@ function getValue(row, possibleHeaders) {
     return "";
 }
 
-export default function CsvImport() {
+export default function CsvImport({ onImportComplete }) {
     const [file, setFile] = useState(null);
     const [loading, setLoading] = useState(false);
     const [progress, setProgress] = useState("");
@@ -71,69 +91,57 @@ export default function CsvImport() {
             result.data.forEach((row, index) => {
                 const domain = String(
                     getValue(row, ["sites", "site", "domain", "website"])
-                ).trim();
+                )
+                    .trim()
+                    .toLowerCase()
+                    .replace(/\/+$/, "");
 
                 if (!domain) {
-                    invalidRows.push(`Row ${index + 2}: Missing website domain`);
+                    invalidRows.push(
+                        `Row ${index + 2}: Missing website domain`
+                    );
                     return;
                 }
 
-                const doFollow = getValue(row, [
-                    "dofollowlinks",
-                    "dofollow",
-                ]);
-
-                const traffic = cleanNumber(
-                    getValue(row, ["organictraffic", "traffic"])
-                );
-
-                // const record = {
-                //   domain,
-                //   da: cleanNumber(getValue(row, ["da", "domainauthority"])),
-                //   domain_rating: cleanNumber(
-                //     getValue(row, ["dr", "domainrating"])
-                //   ),
-                //   organic_traffic: traffic ?? 0,
-                //   country: String(getValue(row, ["country"]) || "").trim() || null,
-                //   category: String(
-                //     getValue(row, ["niche", "category"])
-                //   ).trim() || null,
-                //   do_follow_links: cleanNumber(doFollow),
-                //   tat: String(
-                //     getValue(row, ["tat", "turnaroundtime"])
-                //   ).trim() || null,
-                // };
-
                 const record = {
                     domain,
-                    da: cleanNumber(getValue(row, ["da", "domainauthority"])),
+                    da: cleanNumber(
+                        getValue(row, ["da", "domainauthority"])
+                    ),
                     domain_rating: cleanNumber(
                         getValue(row, ["dr", "domainrating"])
                     ),
-                    organic_traffic: traffic ?? 0,
-                    country: String(
-                        getValue(row, ["country"]) || ""
-                    ).trim() || null,
-                    category: String(
-                        getValue(row, ["niche", "category"])
-                    ).trim() || null,
-                    do_follow_links: cleanNumber(doFollow),
-                    tat: String(
-                        getValue(row, ["tat", "turnaroundtime"])
-                    ).trim() || null,
+                    organic_traffic:
+                        cleanNumber(
+                            getValue(row, ["organictraffic", "traffic"])
+                        ) ?? 0,
+                    country:
+                        String(getValue(row, ["country"]) || "").trim() ||
+                        null,
+                    category:
+                        String(
+                            getValue(row, ["niche", "category"])
+                        ).trim() || null,
+                    do_follow_links: cleanNumber(
+                        getValue(row, ["dofollowlinks", "dofollow"])
+                    ),
+                    tat:
+                        String(
+                            getValue(row, ["tat", "turnaroundtime"])
+                        ).trim() || null,
                 };
 
-
                 if (
-                    record.da !== null &&
-                    record.da < 0 ||
-                    record.domain_rating !== null &&
-                    record.domain_rating < 0 ||
+                    (record.da !== null && record.da < 0) ||
+                    (record.domain_rating !== null &&
+                        record.domain_rating < 0) ||
                     record.organic_traffic < 0 ||
-                    record.do_follow_links !== null &&
-                    record.do_follow_links < 0
+                    (record.do_follow_links !== null &&
+                        record.do_follow_links < 0)
                 ) {
-                    invalidRows.push(`Row ${index + 2}: Invalid negative number`);
+                    invalidRows.push(
+                        `Row ${index + 2}: Invalid negative number`
+                    );
                     return;
                 }
 
@@ -141,38 +149,60 @@ export default function CsvImport() {
             });
 
             if (!validRows.length) {
-                throw new Error("No valid website records found in CSV.");
+                throw new Error(
+                    "No valid website records found in CSV."
+                );
             }
+
+            // Remove duplicate domains from the same CSV.
+            // If a domain appears more than once, the last row wins.
+            const uniqueRows = [
+                ...new Map(
+                    validRows.map((row) => [row.domain, row])
+                ).values(),
+            ];
 
             const batchSize = 100;
             let imported = 0;
 
-            for (let i = 0; i < validRows.length; i += batchSize) {
-                const batch = validRows.slice(i, i + batchSize);
+            for (let i = 0; i < uniqueRows.length; i += batchSize) {
+                const batch = uniqueRows.slice(i, i + batchSize);
 
                 setProgress(
-                    `Importing ${Math.min(i + batch.length, validRows.length)} of ${validRows.length}...`
+                    `Saving ${Math.min(
+                        i + batch.length,
+                        uniqueRows.length
+                    )} of ${uniqueRows.length} websites...`
                 );
 
                 const { error } = await supabase
                     .from("websites")
-                    .upsert(batch, { onConflict: "domain" });
+                    .upsert(batch, {
+                        onConflict: "domain",
+                    });
 
-                if (error) {
-                    throw error;
-                }
+                if (error) throw error;
 
                 imported += batch.length;
             }
 
             setErrors(invalidRows);
+
             setMessage(
-                `Successfully imported ${imported} records. ${invalidRows.length} rows skipped.`
+                `Successfully saved ${imported} websites to Supabase. ${validRows.length - uniqueRows.length} duplicate rows removed. ${invalidRows.length} invalid rows skipped.`
             );
+
             setProgress("Import completed!");
+
             setFile(null);
+
+            // Notify the parent Admin component to refresh its data.
+            if (onImportComplete) {
+                await onImportComplete();
+            }
         } catch (error) {
             setMessage(`Import failed: ${error.message}`);
+            setProgress("");
         } finally {
             setLoading(false);
         }
@@ -194,6 +224,7 @@ export default function CsvImport() {
                     setFile(e.target.files?.[0] || null);
                     setMessage("");
                     setErrors([]);
+                    setProgress("");
                 }}
             />
 
@@ -202,7 +233,10 @@ export default function CsvImport() {
             <button
                 onClick={handleImport}
                 disabled={!file || loading}
-                style={{ padding: "10px 20px", marginTop: 15 }}
+                style={{
+                    padding: "10px 20px",
+                    marginTop: 15,
+                }}
             >
                 {loading ? "Importing..." : "Import CSV"}
             </button>
@@ -213,13 +247,17 @@ export default function CsvImport() {
             {errors.length > 0 && (
                 <div>
                     <h3>Skipped rows</h3>
+
                     <ul>
                         {errors.slice(0, 20).map((error, index) => (
                             <li key={index}>{error}</li>
                         ))}
                     </ul>
+
                     {errors.length > 20 && (
-                        <p>And {errors.length - 20} more errors.</p>
+                        <p>
+                            And {errors.length - 20} more errors.
+                        </p>
                     )}
                 </div>
             )}
