@@ -1,351 +1,1173 @@
-import { useState } from 'react'
-import {
-  getAdminCredentials,
-  getGuestSites,
-  getVisits,
-  isAdminLoggedIn,
-  parseGuestCsv,
-  saveAdminCredentials,
-  saveGuestSites,
-  setAdminLoggedIn,
-} from '../../utils/adminStore'
+
+import { useEffect, useMemo, useState } from 'react'
+import { supabase } from "../../lib/supabase"
+import brandLogo from '../../images/Brand_logo.png'
+import CsvImport from '../../components/CsvImport'
 import './Admin.css'
 
+const ADMIN_LOGIN_USERNAME = 'admin'
+const ADMIN_LOGIN_EMAIL = 'ramavtarr45546@gmail.com'
+
+const DEFAULT_CSV_SITES = []
+
+const DEFAULT_USERS = [
+  { id: 1, username: 'admin', role: 'Super Admin', status: 'Active' },
+  { id: 2, username: 'rahul123', role: 'Sub Admin', status: 'Active' },
+  { id: 3, username: 'nehaSEO', role: 'Sub Admin', status: 'Active' },
+]
+
+const DEFAULT_SECTIONS = [
+  { id: 1, name: 'Hero Banner', page: 'Home', status: 'Published' },
+  { id: 2, name: 'Featured Projects Slider', page: 'Home', status: 'Published' },
+  { id: 3, name: 'Press Release Packages (24)', page: 'Press Release', status: 'Published' },
+  { id: 4, name: 'Services Tabs (3 Categories)', page: 'Services', status: 'Published' },
+]
+
+const DEFAULT_ENQUIRIES = [
+  { id: 1, name: 'Alex Morgan', email: 'alex@fintech.io', service: 'Yahoo Press Release 100+', date: 'Today' },
+  { id: 2, name: 'Priya Sharma', email: 'priya@saasgrowth.in', service: 'Paid Guest Posts', date: 'Yesterday' },
+  { id: 3, name: 'Daniel Brooks', email: 'daniel@ecomstore.com', service: 'Google Ads PPC', date: '2 days ago' },
+]
+
+const NAV_TABS = [
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'website', label: 'Website Management' },
+  { id: 'seo', label: 'SEO Inventory' },
+  { id: 'enquiries', label: 'Contact Enquiries' },
+  { id: 'users', label: 'User Management' },
+  { id: 'csv', label: 'CSV Sites Analysis' },
+  { id: 'settings', label: 'Settings' },
+  { id: 'security', label: 'Admin Security' },
+]
+
 export default function Admin({ onNavigate }) {
-  const [loggedIn, setLoggedIn] = useState(isAdminLoggedIn)
-  const [loginUser, setLoginUser] = useState('')
+
+  // SUPABASE AUTHENTICATION
+  const [session, setSession] = useState(null)
+  const [authLoading, setAuthLoading] = useState(true)
+
+  const [loginUsername, setLoginUsername] = useState('')
   const [loginPass, setLoginPass] = useState('')
   const [loginError, setLoginError] = useState('')
 
-  const [activeTab, setActiveTab] = useState('overview')
-  const [visits] = useState(getVisits)
+  const [activeTab, setActiveTab] = useState('dashboard')
+  const [searchQuery, setSearchQuery] = useState('')
+  const [visitsRange, setVisitsRange] = useState('Last 30 Days')
 
-  // Guest Post CSV state
-  const [guestSites, setGuestSites] = useState(getGuestSites)
-  const [siteSearch, setSiteSearch] = useState('')
-  const [csvMessage, setCsvMessage] = useState('')
+  const isLoggedIn = Boolean(session)
+  const adminEmail = session?.user?.email || ''
 
-  // Credentials state
-  const currentCreds = getAdminCredentials()
-  const [newUsername, setNewUsername] = useState(currentCreds.username)
-  const [newPassword, setNewPassword] = useState(currentCreds.password)
-  const [credMessage, setCredMessage] = useState('')
+  // CHECK SUPABASE SESSION
+  useEffect(() => {
+    let mounted = true
 
-  const handleLogin = (e) => {
+    const checkSession = async () => {
+      const { data, error } = await supabase.auth.getSession()
+
+      if (!mounted) return
+
+      if (error) {
+        setLoginError(error.message)
+      }
+
+      setSession(data?.session ?? null)
+      setAuthLoading(false)
+    }
+
+    checkSession()
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession)
+      setAuthLoading(false)
+    })
+
+    return () => {
+      mounted = false
+      subscription.unsubscribe()
+    }
+  }, [])
+
+  // SUPABASE LOGIN USING USERNAME
+  const handleLogin = async (e) => {
     e.preventDefault()
-    const creds = getAdminCredentials()
-    if (loginUser === creds.username && loginPass === creds.password) {
-      setAdminLoggedIn(true)
-      setLoggedIn(true)
-      setLoginError('')
+    setLoginError('')
+
+    if (loginUsername.trim().toLowerCase() !== ADMIN_LOGIN_USERNAME) {
+      setLoginError('Invalid admin username.')
+      return
+    }
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email: ADMIN_LOGIN_EMAIL,
+      password: loginPass,
+    })
+
+    if (error) {
+      setLoginError(error.message)
     } else {
-      setLoginError('Invalid username or password')
+      setLoginPass('')
+      setLoginUsername('')
     }
   }
 
-  const handleLogout = () => {
-    setAdminLoggedIn(false)
-    setLoggedIn(false)
+  // SUPABASE LOGOUT
+  const handleLogout = async () => {
+    setLoginError('')
+
+    const { error } = await supabase.auth.signOut()
+
+    if (error) {
+      setLoginError(error.message)
+    }
   }
 
-  const handleCsvUpload = (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = (ev) => {
-      const text = String(ev.target?.result || '')
-      const parsed = parseGuestCsv(text)
-      if (!parsed.length) {
-        setCsvMessage('CSV empty hai ya format invalid hai (headers: domain,niche,dr,traffic,price).')
+  // CSV DATA FROM SUPABASE
+  const [csvSites, setCsvSites] = useState(DEFAULT_CSV_SITES)
+  const [csvLoading, setCsvLoading] = useState(false)
+  const [csvError, setCsvError] = useState('')
+
+  // AUTOMATIC CSV REFRESH TRIGGER
+  const [csvRefreshKey, setCsvRefreshKey] = useState(0)
+
+  // REFRESH AFTER CSV IMPORT
+  const handleCsvImportComplete = () => {
+    setCsvRefreshKey((prev) => prev + 1)
+  }
+
+  // FETCH WEBSITES FROM SUPABASE
+  useEffect(() => {
+    if (!session) {
+      setCsvSites([])
+      return
+    }
+
+    let mounted = true
+
+    async function fetchCsvSites() {
+      setCsvLoading(true)
+      setCsvError('')
+
+      const { data, error } = await supabase
+        .from('websites')
+        .select('*')
+        .order('domain', { ascending: true })
+
+      if (!mounted) return
+
+      if (error) {
+        setCsvError(error.message)
+        setCsvLoading(false)
         return
       }
-      const merged = [...parsed, ...guestSites]
-      setGuestSites(merged)
-      saveGuestSites(merged)
-      setCsvMessage(`${parsed.length} sites CSV se successfully import ho gayi!`)
+
+      // PRESERVE EXISTING SEO INVENTORY STATUS
+      let savedStatuses = {}
+
+      try {
+        const saved = localStorage.getItem('adsvangers_csv_sites')
+        const savedSites = saved ? JSON.parse(saved) : []
+
+        savedStatuses = Object.fromEntries(
+          savedSites.map((site) => [
+            String(site.domain || '').toLowerCase(),
+            site.status,
+          ])
+        )
+      } catch {
+        savedStatuses = {}
+      }
+
+      // DATABASE COLUMNS TO ADMIN PANEL COLUMNS
+      const formattedSites = (data || []).map((site) => ({
+        ...site,
+        id: site.id ?? site.domain,
+        domain: site.domain,
+        da: site.da ?? 0,
+        dr: site.domain_rating ?? 0,
+        traffic: site.organic_traffic ?? 0,
+        country: site.country ?? '',
+        status:
+          savedStatuses[String(site.domain || '').toLowerCase()] ??
+          site.status ??
+          'Active',
+      }))
+
+      setCsvSites(formattedSites)
+      setCsvLoading(false)
     }
-    reader.readAsText(file)
-  }
 
-  const toggleSiteStatus = (id) => {
-    const updated = guestSites.map((s) =>
-      s.id === id ? { ...s, status: s.status === 'updated' ? 'pending' : 'updated' } : s
-    )
-    setGuestSites(updated)
-    saveGuestSites(updated)
-  }
+    fetchCsvSites()
 
-  const deleteGuestSite = (id) => {
-    const updated = guestSites.filter((s) => s.id !== id)
-    setGuestSites(updated)
-    saveGuestSites(updated)
-  }
+    return () => {
+      mounted = false
+    }
+  }, [session, csvRefreshKey])
 
-  const handleSaveCredentials = (e) => {
+  // USERS
+  const [users, setUsers] = useState(DEFAULT_USERS)
+  const [newUsername, setNewUsername] = useState('')
+  const [newUserRole, setNewUserRole] = useState('Sub Admin')
+
+  // WEBSITE SECTIONS
+  const [sections, setSections] = useState(DEFAULT_SECTIONS)
+  const [newSectionName, setNewSectionName] = useState('')
+  const [newSectionPage, setNewSectionPage] = useState('Home')
+
+  // SECURITY
+  const [newCredPass, setNewCredPass] = useState('')
+  const [securityMsg, setSecurityMsg] = useState('')
+
+  // NOTIFICATIONS
+  const [notifOpen, setNotifOpen] = useState(false)
+
+  const [notifications, setNotifications] = useState([
+    { id: 1, title: 'New Contact Enquiry', desc: 'Alex Morgan requested Yahoo Press Release 100+', time: '2m ago', unread: true },
+    { id: 2, title: 'CSV Sites Updated', desc: '4 guest post domains synced to SEO Inventory', time: '1h ago', unread: true },
+    { id: 3, title: 'Traffic Milestone', desc: 'Website visits crossed 1.2M this month', time: '3h ago', unread: true },
+  ])
+
+  const unreadCount = notifications.filter((n) => n.unread).length
+
+  // ADD USER
+  const handleAddUser = (e) => {
     e.preventDefault()
-    if (!newUsername.trim() || !newPassword.trim()) return
-    saveAdminCredentials(newUsername.trim(), newPassword.trim())
-    setCredMessage('Admin username & password successfully update ho gaye!')
+
+    if (!newUsername.trim()) return
+
+    setUsers((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        username: newUsername.trim(),
+        role: newUserRole,
+        status: 'Active',
+      },
+    ])
+
+    setNewUsername('')
   }
 
-  const updatedCount = guestSites.filter((s) => s.status === 'updated').length
-  const pendingCount = guestSites.length - updatedCount
-  const filteredSites = guestSites.filter(
-    (s) =>
-      (s.website || s.domain || '').toLowerCase().includes(siteSearch.toLowerCase()) ||
-      (s.niche || '').toLowerCase().includes(siteSearch.toLowerCase()) ||
-      (s.country || '').toLowerCase().includes(siteSearch.toLowerCase())
+  // ADD WEBSITE SECTION
+  const handleAddSection = (e) => {
+    e.preventDefault()
+
+    if (!newSectionName.trim()) return
+
+    setSections((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        name: newSectionName.trim(),
+        page: newSectionPage,
+        status: 'Published',
+      },
+    ])
+
+    setNewSectionName('')
+  }
+
+  // UPDATE PASSWORD THROUGH SUPABASE
+  const handleUpdateCredentials = async (e) => {
+    e.preventDefault()
+    setSecurityMsg('')
+
+    if (!newCredPass.trim()) {
+      setSecurityMsg('Please enter a new password.')
+      return
+    }
+
+    if (newCredPass.length < 8) {
+      setSecurityMsg('Password must contain at least 8 characters.')
+      return
+    }
+
+    const { error } = await supabase.auth.updateUser({
+      password: newCredPass,
+    })
+
+    if (error) {
+      setSecurityMsg(error.message)
+      return
+    }
+
+    setNewCredPass('')
+    setSecurityMsg('Admin password updated successfully!')
+  }
+
+  // FILTER CSV
+  const filteredCsv = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+
+    if (!q) return csvSites
+
+    return csvSites.filter((s) =>
+      String(s.domain || '').toLowerCase().includes(q)
+    )
+  }, [csvSites, searchQuery])
+
+  const updatedCount = csvSites.filter((s) => s.status === 'Active').length
+  const pendingCount = csvSites.length - updatedCount
+
+  // TRAFFIC CALCULATION
+  const parseTraffic = (val) => {
+    const str = String(val || '0').trim().toUpperCase()
+    const num = parseFloat(str) || 0
+
+    if (str.endsWith('M')) return num * 1000000
+    if (str.endsWith('K')) return num * 1000
+
+    return num
+  }
+
+  const totalTrafficNum = csvSites.reduce(
+    (sum, s) => sum + parseTraffic(s.traffic),
+    0
   )
 
-  if (!loggedIn) {
-    return (
-      <main className="admin-login-page">
-        <div className="admin-login-card">
-          <span className="admin-badge">ADSVANGERS ADMIN</span>
-          <h1 className="admin-login-title">Admin Panel Login</h1>
-          <p className="admin-login-sub">
-            Default: <strong>admin</strong> / <strong>adsvangers123</strong> (Settings se change kar
-            sakte hain)
-          </p>
+  const formattedTraffic =
+    totalTrafficNum >= 1000000
+      ? `${(totalTrafficNum / 1000000).toFixed(1)}M`
+      : totalTrafficNum >= 1000
+        ? `${(totalTrafficNum / 1000).toFixed(1)}K`
+        : `${totalTrafficNum}`
 
-          <form onSubmit={handleLogin} className="admin-form">
-            <label>
-              <span>Username</span>
-              <input
-                type="text"
-                value={loginUser}
-                onChange={(e) => setLoginUser(e.target.value)}
-                placeholder="Enter username"
-                required
-              />
-            </label>
-            <label>
-              <span>Password</span>
-              <input
-                type="password"
-                value={loginPass}
-                onChange={(e) => setLoginPass(e.target.value)}
-                placeholder="Enter password"
-                required
-              />
-            </label>
-            {loginError && <p className="admin-error">{loginError}</p>}
-            <button type="submit" className="admin-btn-primary">
-              Login to Dashboard
-            </button>
-          </form>
-        </div>
-      </main>
+  const avgDr = csvSites.length
+    ? Math.round(
+      csvSites.reduce((sum, s) => sum + (Number(s.dr) || 0), 0) /
+      csvSites.length
+    )
+    : 0
+
+  // CHART DATA
+  const chartPoints = useMemo(() => {
+    const limit =
+      visitsRange === 'Last 7 Days'
+        ? 7
+        : visitsRange === 'Last 30 Days'
+          ? 15
+          : csvSites.length
+
+    const list = csvSites.slice(0, limit)
+
+    if (!list.length) {
+      return {
+        line: '10,150 490,150',
+        area: 'M10 150 L490 150 L490 160 L10 160 Z',
+      }
+    }
+
+    const values = list.map((s) => parseTraffic(s.traffic))
+    const maxVal = Math.max(...values, 1)
+    const step = list.length > 1 ? 480 / (list.length - 1) : 480
+
+    const pts = values.map((v, i) => {
+      const x = Math.round(10 + i * step)
+      const y = Math.round(145 - (v / maxVal) * 110)
+      return `${x},${y}`
+    })
+
+    const line = pts.join(' ')
+    const lastX = Math.round(10 + (values.length - 1) * step)
+
+    const area =
+      `M${pts[0].replace(',', ' ')} ` +
+      `L${pts.slice(1).map((p) => p.replace(',', ' ')).join(' L')} ` +
+      `L${lastX} 160 L10 160 Z`
+
+    return { line, area }
+  }, [csvSites, visitsRange])
+
+  // SESSION LOADING
+  if (authLoading) {
+    return (
+      <div className="admin-login">
+        <p>Checking admin session...</p>
+      </div>
     )
   }
 
-  return (
-    <main className="admin-page">
-      <header className="admin-topbar">
-        <div>
-          <span className="admin-badge">ADSVANGERS DASHBOARD</span>
-          <h1 className="admin-title">Site &amp; Guest Post Admin Panel</h1>
-        </div>
-        <div className="admin-topbar-actions">
-          <button type="button" className="admin-btn-outline" onClick={() => onNavigate?.('home')}>
-            View Site
-          </button>
-          <button type="button" className="admin-btn-primary" onClick={handleLogout}>
-            Logout
-          </button>
-        </div>
-      </header>
+  // LOGIN PAGE
+  if (!isLoggedIn) {
+    return (
+      <div className="admin-login">
+        <form className="admin-login__card" onSubmit={handleLogin}>
+          <img
+            src={brandLogo}
+            alt="AdsVangers"
+            className="admin-login__logo"
+          />
 
-      <div className="admin-tabs">
-        {[
-          { id: 'overview', label: 'Overview & Visitors' },
-          { id: 'guest-csv', label: 'Guest Post CSV' },
-          { id: 'settings', label: 'Admin Security' },
-        ].map((tab) => (
+          <h1 className="admin-login__title">Admin Panel Login</h1>
+
+          <p className="admin-login__sub">
+            Sign in to manage AdsVangers website &amp; CSV data
+          </p>
+
+          {loginError && (
+            <p className="admin-login__error">{loginError}</p>
+          )}
+
+          <label className="admin-login__label">
+            Username
+            <input
+              type="text"
+              value={loginUsername}
+              onChange={(e) => setLoginUsername(e.target.value)}
+              placeholder="Enter username"
+              autoComplete="username"
+              required
+            />
+          </label>
+
+          <label className="admin-login__label">
+            Password
+            <input
+              type="password"
+              value={loginPass}
+              onChange={(e) => setLoginPass(e.target.value)}
+              placeholder="Enter password"
+              autoComplete="current-password"
+              required
+            />
+          </label>
+
           <button
-            key={tab.id}
-            type="button"
-            className={`admin-tab ${activeTab === tab.id ? 'is-active' : ''}`}
-            onClick={() => setActiveTab(tab.id)}
+            type="submit"
+            className="admin-btn admin-btn--primary admin-btn--full"
           >
-            {tab.label}
+            Sign In
           </button>
-        ))}
+        </form>
       </div>
+    )
+  }
 
-      {activeTab === 'overview' && (
-        <section className="admin-section">
-          <div className="admin-stats-grid">
-            <div className="admin-stat-card">
-              <span>Total Site Visits</span>
-              <strong>{visits.total}</strong>
+  // ADMIN DASHBOARD
+  return (
+    <div className="admin-shell">
+
+      <aside className="admin-sidebar">
+        <div className="admin-sidebar__brand">
+          <img
+            src={brandLogo}
+            alt="AdsVangers"
+            className="admin-sidebar__logo"
+          />
+        </div>
+
+        <nav className="admin-sidebar__nav" aria-label="Admin Navigation">
+          {NAV_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`admin-sidebar__link ${activeTab === tab.id ? 'is-active' : ''}`}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+
+        <div className="admin-sidebar__promo">
+          <p className="admin-sidebar__promo-title">
+            Grow Your Business with AdsVangers
+          </p>
+
+          <button
+            type="button"
+            className="admin-btn admin-btn--primary admin-btn--full"
+            onClick={() => onNavigate?.('home')}
+          >
+            View Website &rarr;
+          </button>
+        </div>
+      </aside>
+
+      <div className="admin-main">
+
+        <header className="admin-topbar">
+          <input
+            type="search"
+            className="admin-topbar__search"
+            placeholder="Search domains, users, sections..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+
+          <div className="admin-topbar__right">
+            <button
+              type="button"
+              className="admin-topbar__badge"
+              title="Notifications"
+              onClick={() => setNotifOpen(true)}
+            >
+              &#128276; {unreadCount > 0 && <span>{unreadCount}</span>}
+            </button>
+
+            <div className="admin-profile-wrap">
+              <span className="admin-topbar__user">{adminEmail}</span>
+
+              <div className="admin-profile-popover">
+                <span className="admin-profile-popover__icon" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+                  </svg>
+                </span>
+
+                <div>
+                  <strong className="admin-profile-popover__name">
+                    {adminEmail}
+                  </strong>
+                  <span className="admin-profile-popover__role">
+                    Super Admin
+                  </span>
+                </div>
+              </div>
             </div>
-            <div className="admin-stat-card">
-              <span>Tracked Pages</span>
-              <strong>{Object.keys(visits.byPage || {}).length}</strong>
-            </div>
+
+            <button
+              type="button"
+              className="admin-btn admin-btn--outline"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
           </div>
+        </header>
 
-          <div className="admin-panel-grid">
-            <div className="admin-card">
-              <h3>Page-wise Visits</h3>
-              <ul className="admin-list">
-                {Object.entries(visits.byPage || {}).map(([pg, count]) => (
-                  <li key={pg}>
-                    <span>/{pg === 'home' ? '' : pg}</span>
-                    <strong>{count} visits</strong>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <main className="admin-content">
 
-            <div className="admin-card">
-              <h3>Recent Visitor Activity</h3>
-              <ul className="admin-list">
-                {(visits.recent || []).slice(0, 8).map((v, i) => (
-                  <li key={i}>
-                    <span>/{v.page === 'home' ? '' : v.page}</span>
-                    <small>{v.time}</small>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      )}
+          {/* DASHBOARD */}
+          {activeTab === 'dashboard' && (
+            <>
+              <div className="admin-page-head">
+                <div>
+                  <h1 className="admin-page-title">Dashboard</h1>
+                  <p className="admin-page-sub">
+                    Welcome back! Here's an overview of your AdsVangers platform.
+                  </p>
+                </div>
 
-      {activeTab === 'guest-csv' && (
-        <section className="admin-section">
-          <div className="admin-card admin-csv-box">
-            <div>
-              <h3>Upload Guest Post Sites CSV</h3>
-              <p>CSV columns: <code>website, da, dr, traffic, country, niche, dofollow, tat</code></p>
-            </div>
-            <label className="admin-upload-btn">
-              Upload CSV File
-              <input type="file" accept=".csv" onChange={handleCsvUpload} hidden />
-            </label>
-          </div>
-          {csvMessage && <p className="admin-success">{csvMessage}</p>}
+                <select
+                  className="admin-select"
+                  value={visitsRange}
+                  onChange={(e) => setVisitsRange(e.target.value)}
+                >
+                  <option>Last 30 Days</option>
+                  <option>Last 7 Days</option>
+                  <option>Last 90 Days</option>
+                </select>
+              </div>
 
-          <div className="admin-stats-grid">
-            <div className="admin-stat-card">
-              <span>Total Uploaded</span>
-              <strong>{guestSites.length}</strong>
-            </div>
-            <div className="admin-stat-card">
-              <span>Updated</span>
-              <strong style={{ color: '#10b981' }}>{updatedCount}</strong>
-            </div>
-            <div className="admin-stat-card">
-              <span>Remaining</span>
-              <strong style={{ color: '#ff4500' }}>{pendingCount}</strong>
-            </div>
-          </div>
+              <div className="admin-kpis">
+                <div className="admin-kpi-card">
+                  <span className="admin-kpi-value">{csvSites.length}</span>
+                  <span className="admin-kpi-label">Total CSV Websites</span>
+                </div>
 
-          <div className="admin-card">
-            <div className="admin-table-head">
-              <h3>Guest Post Sites Dashboard</h3>
-              <input
-                type="search"
-                placeholder="Search domain or niche..."
-                value={siteSearch}
-                onChange={(e) => setSiteSearch(e.target.value)}
-              />
-            </div>
+                <div className="admin-kpi-card">
+                  <span className="admin-kpi-value">DR {avgDr}</span>
+                  <span className="admin-kpi-label">Average Domain Rating</span>
+                </div>
 
-            <div className="admin-table-wrap">
+                <div className="admin-kpi-card">
+                  <span className="admin-kpi-value">{formattedTraffic}</span>
+                  <span className="admin-kpi-label">Total CSV Traffic</span>
+                </div>
+
+                <div className="admin-kpi-card">
+                  <span className="admin-kpi-value">
+                    {updatedCount} / {pendingCount}
+                  </span>
+                  <span className="admin-kpi-label">Updated / Pending Sites</span>
+                </div>
+              </div>
+
+              <div className="admin-grid-2">
+                <section className="admin-panel">
+                  <div className="admin-panel__head">
+                    <h2>Website Traffic Overview (CSV)</h2>
+                    <span className="admin-pill">{visitsRange}</span>
+                  </div>
+
+                  <svg
+                    viewBox="0 0 500 170"
+                    className="admin-chart"
+                    aria-label="Website visits chart"
+                  >
+                    <defs>
+                      <linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#ff4500" stopOpacity="0.35" />
+                        <stop offset="100%" stopColor="#ff4500" stopOpacity="0" />
+                      </linearGradient>
+                    </defs>
+
+                    <path d={chartPoints.area} fill="url(#visitGrad)" />
+
+                    <polyline
+                      fill="none"
+                      stroke="#ff4500"
+                      strokeWidth="3"
+                      points={chartPoints.line}
+                    />
+                  </svg>
+                </section>
+
+                <section className="admin-panel">
+                  <div className="admin-panel__head">
+                    <h2>User Management</h2>
+
+                    <button
+                      type="button"
+                      className="admin-btn admin-btn--primary"
+                      onClick={() => setActiveTab('users')}
+                    >
+                      + Add User
+                    </button>
+                  </div>
+
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {users.map((u) => (
+                        <tr key={u.id}>
+                          <td>{u.username}</td>
+                          <td><span className="admin-pill">{u.role}</span></td>
+                          <td>
+                            <span className="admin-status admin-status--active">
+                              {u.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+
+              <div className="admin-grid-2">
+                <section className="admin-panel">
+                  <div className="admin-panel__head">
+                    <h2>CSV Sites Analysis</h2>
+
+                    <button
+                      type="button"
+                      className="admin-link-btn"
+                      onClick={() => setActiveTab('csv')}
+                    >
+                      View All &rarr;
+                    </button>
+                  </div>
+
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>Domain</th>
+                        <th>DA</th>
+                        <th>DR</th>
+                        <th>Traffic</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {filteredCsv.slice(0, 4).map((site) => (
+                        <tr key={site.id}>
+                          <td>{site.domain}</td>
+                          <td>{site.da}</td>
+                          <td>{site.dr}</td>
+                          <td>{site.traffic}</td>
+                          <td>
+                            <span className={`admin-status ${site.status === 'Active' ? 'admin-status--active' : 'admin-status--pending'}`}>
+                              {site.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+
+                <section className="admin-panel">
+                  <div className="admin-panel__head">
+                    <h2>Admin Security</h2>
+                  </div>
+
+                  <div className="admin-security-links">
+                    <button type="button" onClick={() => setActiveTab('security')}>
+                      <span>Change Password</span>
+                      <span>&rsaquo;</span>
+                    </button>
+
+                    <button type="button" onClick={() => setActiveTab('users')}>
+                      <span>Manage Sub Admins</span>
+                      <span>&rsaquo;</span>
+                    </button>
+
+                    <button type="button" onClick={() => setActiveTab('settings')}>
+                      <span>Security Settings</span>
+                      <span>&rsaquo;</span>
+                    </button>
+                  </div>
+                </section>
+              </div>
+            </>
+          )}
+
+          {/* CSV SITES ANALYSIS */}
+          {activeTab === 'csv' && (
+            <section className="admin-panel">
+              <div className="admin-panel__head">
+                <div>
+                  <h2>CSV Sites Analysis (Guest Post Dashboard)</h2>
+                  <p className="admin-page-sub">
+                    Total: {csvSites.length} | Updated: {updatedCount} | Pending: {pendingCount}
+                  </p>
+                </div>
+              </div>
+
+              <div style={{ marginTop: '20px', marginBottom: '25px' }}>
+                <CsvImport onImportComplete={handleCsvImportComplete} />
+              </div>
+
+              <h3>Imported Websites</h3>
+
+              {csvLoading && (
+                <p>Loading websites from Supabase...</p>
+              )}
+
+              {csvError && (
+                <p style={{ color: 'red' }}>
+                  Supabase Error: {csvError}
+                </p>
+              )}
+
+              <div style={{ overflowX: 'auto' }}>
+                <table className="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Domain</th>
+                      <th>DA</th>
+                      <th>DR</th>
+                      <th>Traffic</th>
+                      <th>Country</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {csvSites.length > 0 ? (
+                      filteredCsv.map((site) => (
+                        <tr key={site.id}>
+                          <td>{site.domain}</td>
+                          <td>{site.da}</td>
+                          <td>{site.dr}</td>
+                          <td>{site.traffic}</td>
+                          <td>{site.country}</td>
+                          <td>{site.status}</td>
+                        </tr>
+                      ))
+                    ) : (
+                      !csvLoading && (
+                        <tr>
+                          <td colSpan="6" style={{ textAlign: 'center' }}>
+                            No websites available yet.
+                          </td>
+                        </tr>
+                      )
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* WEBSITE MANAGEMENT */}
+          {activeTab === 'website' && (
+            <section className="admin-panel">
+              <div className="admin-panel__head">
+                <h2>Website Management (Add / Delete / Customize Sections)</h2>
+              </div>
+
+              <div style={{ marginBottom: '25px' }}>
+                <CsvImport onImportComplete={handleCsvImportComplete} />
+              </div>
+
+              <form className="admin-inline-form" onSubmit={handleAddSection}>
+                <input
+                  type="text"
+                  placeholder="New section title..."
+                  value={newSectionName}
+                  onChange={(e) => setNewSectionName(e.target.value)}
+                />
+
+                <select
+                  value={newSectionPage}
+                  onChange={(e) => setNewSectionPage(e.target.value)}
+                >
+                  <option>Home</option>
+                  <option>Services</option>
+                  <option>Press Release</option>
+                  <option>About</option>
+                </select>
+
+                <button type="submit" className="admin-btn admin-btn--primary">
+                  Add Section
+                </button>
+              </form>
+
               <table className="admin-table">
                 <thead>
                   <tr>
-                    <th>WEBSITE</th>
-                    <th>DA</th>
-                    <th>DR</th>
-                    <th>TRAFFIC</th>
-                    <th>COUNTRY</th>
-                    <th>NICHE</th>
-                    <th>DOFOLLOW</th>
-                    <th>TAT</th>
-                    <th>STATUS</th>
-                    <th>ACTIONS</th>
+                    <th>Section</th>
+                    <th>Page</th>
+                    <th>Status</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
+
                 <tbody>
-                  {filteredSites.length === 0 ? (
-                    <tr>
-                      <td colSpan="10" style={{ textAlign: 'center', color: '#6b7280' }}>
-                        No CSV sites uploaded yet.
+                  {sections.map((sec) => (
+                    <tr key={sec.id}>
+                      <td>{sec.name}</td>
+                      <td>{sec.page}</td>
+                      <td>
+                        <span className="admin-status admin-status--active">
+                          {sec.status}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="admin-link-btn"
+                          onClick={() => setSections((p) => p.filter((x) => x.id !== sec.id))}
+                        >
+                          Delete
+                        </button>
                       </td>
                     </tr>
-                  ) : (
-                    filteredSites.map((site) => (
-                      <tr key={site.id}>
-                        <td><strong>{site.website || site.domain}</strong></td>
-                        <td>{site.da || '-'}</td>
-                        <td>{site.dr}</td>
-                        <td>{site.traffic}</td>
-                        <td>{site.country || 'Global'}</td>
-                        <td>{site.niche}</td>
-                        <td>{site.dofollow || 'Yes'}</td>
-                        <td>{site.tat || '2-3 Days'}</td>
-                        <td>
-                          <span className={`admin-status ${site.status}`}>
-                            {site.status === 'updated' ? 'Updated' : 'Remaining'}
-                          </span>
-                        </td>
-                        <td className="admin-row-actions">
-                          <button type="button" onClick={() => toggleSiteStatus(site.id)}>
-                            {site.status === 'updated' ? 'Mark Pending' : 'Mark Updated'}
-                          </button>
-                          <button
-                            type="button"
-                            className="danger"
-                            onClick={() => deleteGuestSite(site.id)}
-                          >
-                            Delete
-                          </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
+                  ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-        </section>
-      )}
+            </section>
+          )}
 
-      {activeTab === 'settings' && (
-        <section className="admin-section">
-          <div className="admin-card" style={{ maxWidth: '520px' }}>
-            <h3>Set Admin Username &amp; Password</h3>
-            <form onSubmit={handleSaveCredentials} className="admin-form">
-              <label>
-                <span>New Username</span>
+          {/* USER MANAGEMENT */}
+          {activeTab === 'users' && (
+            <section className="admin-panel">
+              <div className="admin-panel__head">
+                <h2>User Management</h2>
+              </div>
+
+              <form className="admin-inline-form" onSubmit={handleAddUser}>
                 <input
                   type="text"
+                  placeholder="Enter username..."
                   value={newUsername}
                   onChange={(e) => setNewUsername(e.target.value)}
-                  required
                 />
-              </label>
-              <label>
-                <span>New Password</span>
-                <input
-                  type="password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  required
-                />
-              </label>
-              {credMessage && <p className="admin-success">{credMessage}</p>}
-              <button type="submit" className="admin-btn-primary">
-                Save Credentials
-              </button>
-            </form>
-          </div>
-        </section>
+
+                <select
+                  value={newUserRole}
+                  onChange={(e) => setNewUserRole(e.target.value)}
+                >
+                  <option>Sub Admin</option>
+                  <option>Super Admin</option>
+                  <option>Editor</option>
+                </select>
+
+                <button type="submit" className="admin-btn admin-btn--primary">
+                  Add User
+                </button>
+              </form>
+
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {users.map((u) => (
+                    <tr key={u.id}>
+                      <td>{u.username}</td>
+                      <td>{u.role}</td>
+                      <td>
+                        <span className="admin-status admin-status--active">
+                          {u.status}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="admin-link-btn"
+                          onClick={() => setUsers((p) => p.filter((x) => x.id !== u.id))}
+                        >
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          {/* ADMIN SECURITY */}
+          {activeTab === 'security' && (
+            <section className="admin-panel">
+              <div className="admin-panel__head">
+                <h2>Admin Security (Change Password)</h2>
+              </div>
+
+              <form
+                className="admin-security-form"
+                onSubmit={handleUpdateCredentials}
+              >
+                <label>
+                  Admin Email
+                  <input
+                    type="email"
+                    value={adminEmail}
+                    readOnly
+                  />
+                </label>
+
+                <label>
+                  New Password
+                  <input
+                    type="password"
+                    value={newCredPass}
+                    onChange={(e) => setNewCredPass(e.target.value)}
+                    placeholder="Enter new password"
+                    minLength={8}
+                    required
+                  />
+                </label>
+
+                <button
+                  type="submit"
+                  className="admin-btn admin-btn--primary"
+                >
+                  Update Password
+                </button>
+
+                {securityMsg && (
+                  <p className="admin-success-msg">{securityMsg}</p>
+                )}
+              </form>
+            </section>
+          )}
+
+          {/* SEO INVENTORY */}
+          {activeTab === 'seo' && (
+            <section className="admin-panel">
+              <div className="admin-panel__head">
+                <div>
+                  <h2>SEO Inventory (Managed from CSV)</h2>
+                  <p className="admin-page-sub">
+                    Total Sites: {csvSites.length} | Active: {updatedCount} | Pending: {pendingCount}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  className="admin-btn admin-btn--primary"
+                  onClick={() => setActiveTab('csv')}
+                >
+                  Upload / Manage CSV
+                </button>
+              </div>
+
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Domain</th>
+                    <th>DA</th>
+                    <th>DR</th>
+                    <th>Traffic</th>
+                    <th>Country</th>
+                    <th>Status</th>
+                    <th>Toggle</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {filteredCsv.map((site) => (
+                    <tr key={site.id}>
+                      <td>{site.domain}</td>
+                      <td>{site.da}</td>
+                      <td>{site.dr}</td>
+                      <td>{site.traffic}</td>
+                      <td>{site.country}</td>
+                      <td>
+                        <span className={`admin-status ${site.status === 'Active' ? 'admin-status--active' : 'admin-status--pending'}`}>
+                          {site.status}
+                        </span>
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="admin-link-btn"
+                          onClick={() => {
+                            const next = csvSites.map((s) =>
+                              s.id === site.id
+                                ? {
+                                  ...s,
+                                  status: s.status === 'Active' ? 'Pending' : 'Active',
+                                }
+                                : s
+                            )
+
+                            setCsvSites(next)
+                            localStorage.setItem(
+                              'adsvangers_csv_sites',
+                              JSON.stringify(next)
+                            )
+                          }}
+                        >
+                          {site.status === 'Active' ? 'Mark Pending' : 'Mark Active'}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          {/* CONTACT ENQUIRIES */}
+          {activeTab === 'enquiries' && (
+            <section className="admin-panel">
+              <div className="admin-panel__head">
+                <h2>Contact Enquiries</h2>
+              </div>
+
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Service</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {DEFAULT_ENQUIRIES.map((enq) => (
+                    <tr key={enq.id}>
+                      <td>{enq.name}</td>
+                      <td>{enq.email}</td>
+                      <td>{enq.service}</td>
+                      <td>{enq.date}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          {/* SETTINGS */}
+          {activeTab === 'settings' && (
+            <section className="admin-panel">
+              <div className="admin-panel__head">
+                <h2>Platform Settings</h2>
+              </div>
+
+              <div className="admin-security-links">
+                <button type="button" onClick={() => setActiveTab('csv')}>
+                  <span>CSV Data Source ({csvSites.length} domains loaded)</span>
+                  <span>Manage &rsaquo;</span>
+                </button>
+
+                <button type="button" onClick={() => setActiveTab('security')}>
+                  <span>Admin Account ({adminEmail})</span>
+                  <span>Edit &rsaquo;</span>
+                </button>
+              </div>
+            </section>
+          )}
+
+        </main>
+      </div>
+
+      {/* NOTIFICATIONS */}
+      {notifOpen && (
+        <div
+          className="admin-notif-backdrop"
+          onClick={() => setNotifOpen(false)}
+        >
+          <aside
+            className="admin-notif-drawer"
+            aria-label="Latest Notifications"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="admin-notif-drawer__head">
+              <h3>Latest Notifications</h3>
+
+              <div className="admin-notif-drawer__actions">
+                <button
+                  type="button"
+                  className="admin-link-btn"
+                  onClick={() =>
+                    setNotifications((prev) =>
+                      prev.map((n) => ({ ...n, unread: false }))
+                    )
+                  }
+                >
+                  Mark all read
+                </button>
+
+                <button
+                  type="button"
+                  className="admin-notif-drawer__close"
+                  onClick={() => setNotifOpen(false)}
+                  aria-label="Close notifications"
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
+
+            <div className="admin-notif-list">
+              {notifications.map((n) => (
+                <div
+                  key={n.id}
+                  className={`admin-notif-item ${n.unread ? 'is-unread' : ''}`}
+                >
+                  <div className="admin-notif-item__top">
+                    <strong>{n.title}</strong>
+                    <span>{n.time}</span>
+                  </div>
+
+                  <p>{n.desc}</p>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
       )}
-    </main>
+    </div>
   )
 }
