@@ -162,6 +162,21 @@ export default function CsvImport({ onImportComplete }) {
                 ).values(),
             ];
 
+            setProgress("Removing old CSV data...");
+
+            const { error: deleteError } = await supabase
+                .from("websites")
+                .delete()
+                .not("id", "is", null);
+
+            if (deleteError) {
+                throw new Error(
+                    `Could not clear old sites (check Supabase DELETE RLS policy): ${deleteError.message}`
+                );
+            }
+
+            localStorage.removeItem("adsvangers_csv_sites");
+
             const batchSize = 100;
             let imported = 0;
 
@@ -209,40 +224,78 @@ export default function CsvImport({ onImportComplete }) {
     }
 
     return (
-        <div style={{ padding: 24, maxWidth: 650 }}>
-            <h2>Website CSV Import</h2>
+        <div
+            style={{
+                padding: 24,
+                maxWidth: 680,
+                borderRadius: 14,
+                border: "1px solid #e5e7eb",
+                borderLeft: "4px solid #ff4500",
+                backgroundColor: "#f8fafc",
+            }}
+        >
+            <h2 style={{ margin: "0 0 6px", fontSize: 18, color: "#060a21" }}>
+                Website CSV Import
+            </h2>
 
-            <p>
+            <p style={{ margin: "0 0 16px", fontSize: 13.5, color: "#4b5563" }}>
                 Upload your AdsVangers website inventory CSV file.
             </p>
 
-            <input
-                type="file"
-                accept=".csv,text/csv"
-                disabled={loading}
-                onChange={(e) => {
-                    setFile(e.target.files?.[0] || null);
-                    setMessage("");
-                    setErrors([]);
-                    setProgress("");
-                }}
-            />
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+                <input
+                    type="file"
+                    accept=".csv,text/csv"
+                    disabled={loading}
+                    style={{
+                        padding: "8px 12px",
+                        borderRadius: 8,
+                        border: "1px solid #d1d5db",
+                        backgroundColor: "#ffffff",
+                        fontSize: 13,
+                    }}
+                    onChange={(e) => {
+                        setFile(e.target.files?.[0] || null);
+                        setMessage("");
+                        setErrors([]);
+                        setProgress("");
+                    }}
+                />
 
-            {file && <p>Selected: {file.name}</p>}
+                <button
+                    onClick={handleImport}
+                    disabled={!file || loading}
+                    style={{
+                        padding: "10px 22px",
+                        borderRadius: 8,
+                        border: "none",
+                        backgroundColor: !file || loading ? "#cbd5e1" : "#ff4500",
+                        color: "#ffffff",
+                        fontSize: 13.5,
+                        fontWeight: 700,
+                        cursor: !file || loading ? "not-allowed" : "pointer",
+                    }}
+                >
+                    {loading ? "Importing..." : "Import CSV"}
+                </button>
+            </div>
 
-            <button
-                onClick={handleImport}
-                disabled={!file || loading}
-                style={{
-                    padding: "10px 20px",
-                    marginTop: 15,
-                }}
-            >
-                {loading ? "Importing..." : "Import CSV"}
-            </button>
+            {file && (
+                <p style={{ margin: "12px 0 0", fontSize: 12.5, color: "#060a21" }}>
+                    Selected: <strong>{file.name}</strong>
+                </p>
+            )}
 
-            {progress && <p>{progress}</p>}
-            {message && <p>{message}</p>}
+            {progress && (
+                <p style={{ margin: "10px 0 0", fontSize: 13, color: "#ff4500", fontWeight: 600 }}>
+                    {progress}
+                </p>
+            )}
+            {message && (
+                <p style={{ margin: "10px 0 0", fontSize: 13, color: "#15803d", fontWeight: 600 }}>
+                    {message}
+                </p>
+            )}
 
             {errors.length > 0 && (
                 <div>

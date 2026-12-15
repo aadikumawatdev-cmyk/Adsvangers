@@ -195,7 +195,7 @@ function Footer({ onNavigate }) {
                     </svg>
                   </span>
                   <a href="mailto:info@touron.com" className="adsven-contact-link">
-                    Nidhi@adsvangers.com
+                    nidhisharmaks452@gmail.com
                   </a>
                 </li>
                 <li className="adsven-contact-item">
