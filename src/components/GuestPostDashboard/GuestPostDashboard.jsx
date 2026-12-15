@@ -50,7 +50,9 @@ function normalizeCountry(raw) {
     us: 'USA',
     usa: 'USA',
     'united states': 'USA',
+    'united states of america': 'USA',
     'u.s.a': 'USA',
+    'u.s': 'USA',
     in: 'IND',
     ind: 'IND',
     india: 'IND',
@@ -58,6 +60,7 @@ function normalizeCountry(raw) {
     gb: 'UK',
     gbr: 'UK',
     'united kingdom': 'UK',
+    'great britain': 'UK',
     england: 'UK',
     de: 'Germany',
     deu: 'Germany',
@@ -72,18 +75,216 @@ function normalizeCountry(raw) {
     aus: 'Australia',
     australia: 'Australia',
     ae: 'UAE',
+    are: 'UAE',
     uae: 'UAE',
     'united arab emirates': 'UAE',
     fr: 'France',
     fra: 'France',
     france: 'France',
+    es: 'Spain',
+    esp: 'Spain',
+    spain: 'Spain',
+    it: 'Italy',
+    ita: 'Italy',
+    italy: 'Italy',
+    nl: 'Netherlands',
+    nld: 'Netherlands',
+    netherlands: 'Netherlands',
+    sg: 'Singapore',
+    sgp: 'Singapore',
+    singapore: 'Singapore',
+    jp: 'Japan',
+    jpn: 'Japan',
+    japan: 'Japan',
+    pk: 'Pakistan',
+    pak: 'Pakistan',
+    pakistan: 'Pakistan',
+    bd: 'Bangladesh',
+    bgd: 'Bangladesh',
+    bangladesh: 'Bangladesh',
+    at: 'Austria',
+    aut: 'Austria',
+    austria: 'Austria',
+    ch: 'Switzerland',
+    che: 'Switzerland',
+    switzerland: 'Switzerland',
+    se: 'Sweden',
+    swe: 'Sweden',
+    sweden: 'Sweden',
+    no: 'Norway',
+    nor: 'Norway',
+    norway: 'Norway',
+    dk: 'Denmark',
+    dnk: 'Denmark',
+    denmark: 'Denmark',
+    fi: 'Finland',
+    fin: 'Finland',
+    finland: 'Finland',
+    pl: 'Poland',
+    pol: 'Poland',
+    poland: 'Poland',
+    pt: 'Portugal',
+    prt: 'Portugal',
+    portugal: 'Portugal',
+    ie: 'Ireland',
+    irl: 'Ireland',
+    ireland: 'Ireland',
+    nz: 'New Zealand',
+    nzl: 'New Zealand',
+    'new zealand': 'New Zealand',
+    za: 'South Africa',
+    zaf: 'South Africa',
+    'south africa': 'South Africa',
+    sa: 'Saudi Arabia',
+    sau: 'Saudi Arabia',
+    'saudi arabia': 'Saudi Arabia',
+    tr: 'Turkey',
+    tur: 'Turkey',
+    turkey: 'Turkey',
+    turkiye: 'Turkey',
+    ru: 'Russia',
+    rus: 'Russia',
+    russia: 'Russia',
+    cn: 'China',
+    chn: 'China',
+    china: 'China',
+    kr: 'South Korea',
+    kor: 'South Korea',
+    'south korea': 'South Korea',
+    id: 'Indonesia',
+    idn: 'Indonesia',
+    indonesia: 'Indonesia',
+    my: 'Malaysia',
+    mys: 'Malaysia',
+    malaysia: 'Malaysia',
+    ph: 'Philippines',
+    phl: 'Philippines',
+    philippines: 'Philippines',
+    vn: 'Vietnam',
+    vnm: 'Vietnam',
+    vietnam: 'Vietnam',
+    th: 'Thailand',
+    tha: 'Thailand',
+    thailand: 'Thailand',
+    mx: 'Mexico',
+    mex: 'Mexico',
+    mexico: 'Mexico',
+    ar: 'Argentina',
+    arg: 'Argentina',
+    argentina: 'Argentina',
+    co: 'Colombia',
+    col: 'Colombia',
+    colombia: 'Colombia',
+    cl: 'Chile',
+    chl: 'Chile',
+    chile: 'Chile',
+    ng: 'Nigeria',
+    nga: 'Nigeria',
+    nigeria: 'Nigeria',
+    ke: 'Kenya',
+    ken: 'Kenya',
+    kenya: 'Kenya',
+    eg: 'Egypt',
+    egy: 'Egypt',
+    egypt: 'Egypt',
+    il: 'Israel',
+    isr: 'Israel',
+    israel: 'Israel',
+    ua: 'Ukraine',
+    ukr: 'Ukraine',
+    ukraine: 'Ukraine',
+    gr: 'Greece',
+    grc: 'Greece',
+    greece: 'Greece',
+    ro: 'Romania',
+    rou: 'Romania',
+    romania: 'Romania',
+    be: 'Belgium',
+    bel: 'Belgium',
+    belgium: 'Belgium',
+    cz: 'Czechia',
+    cze: 'Czechia',
+    czechia: 'Czechia',
+    'czech republic': 'Czechia',
+    hk: 'Hong Kong',
+    hkg: 'Hong Kong',
+    'hong kong': 'Hong Kong',
+    tw: 'Taiwan',
+    twn: 'Taiwan',
+    taiwan: 'Taiwan',
+    lk: 'Sri Lanka',
+    lka: 'Sri Lanka',
+    'sri lanka': 'Sri Lanka',
+    np: 'Nepal',
+    npl: 'Nepal',
+    nepal: 'Nepal',
+    global: 'Global',
+    worldwide: 'Global',
+    international: 'Global',
   }
 
   return countries[lower] || value
 }
 
+const COUNTRY_ISO_MAP = {
+  usa: 'us',
+  ind: 'in',
+  uk: 'gb',
+  germany: 'de',
+  brazil: 'br',
+  canada: 'ca',
+  australia: 'au',
+  uae: 'ae',
+  france: 'fr',
+  spain: 'es',
+  italy: 'it',
+  netherlands: 'nl',
+  singapore: 'sg',
+  japan: 'jp',
+  pakistan: 'pk',
+  bangladesh: 'bd',
+  austria: 'at',
+  switzerland: 'ch',
+  sweden: 'se',
+  norway: 'no',
+  denmark: 'dk',
+  finland: 'fi',
+  poland: 'pl',
+  portugal: 'pt',
+  ireland: 'ie',
+  'new zealand': 'nz',
+  'south africa': 'za',
+  'saudi arabia': 'sa',
+  turkey: 'tr',
+  russia: 'ru',
+  china: 'cn',
+  'south korea': 'kr',
+  indonesia: 'id',
+  malaysia: 'my',
+  philippines: 'ph',
+  vietnam: 'vn',
+  thailand: 'th',
+  mexico: 'mx',
+  argentina: 'ar',
+  colombia: 'co',
+  chile: 'cl',
+  nigeria: 'ng',
+  kenya: 'ke',
+  egypt: 'eg',
+  israel: 'il',
+  ukraine: 'ua',
+  greece: 'gr',
+  romania: 'ro',
+  belgium: 'be',
+  czechia: 'cz',
+  'hong kong': 'hk',
+  taiwan: 'tw',
+  'sri lanka': 'lk',
+  nepal: 'np',
+}
+
 function formatTrafficNumber(num) {
-  if (!num || num <= 0) return '—'
+  if (!Number.isFinite(num) || num <= 0) return '0'
 
   if (num >= 1000000) {
     return `${(num / 1000000).toFixed(1).replace(/\.0$/, '')}M`
@@ -100,7 +301,7 @@ function parseTraffic(raw) {
   const str = String(raw ?? '').trim()
 
   if (!str || str === '-' || str === '—' || str.toLowerCase() === 'n/a') {
-    return { traffic: 0, trafficLabel: '—' }
+    return { traffic: 0, trafficLabel: '0' }
   }
 
   const cleaned = str.replace(/,/g, '').toUpperCase()
@@ -110,7 +311,7 @@ function parseTraffic(raw) {
     const digits = Number(cleaned.replace(/[^\d.]/g, ''))
 
     if (!Number.isFinite(digits) || digits <= 0) {
-      return { traffic: 0, trafficLabel: '—' }
+      return { traffic: 0, trafficLabel: '0' }
     }
 
     const traffic = Math.round(digits)
@@ -156,27 +357,210 @@ function cleanDomainName(raw) {
 }
 
 function CountryFlag({ country }) {
-  const flags = {
-    USA: '🇺🇸',
-    IND: '🇮🇳',
-    UK: '🇬🇧',
-    Germany: '🇩🇪',
-    Brazil: '🇧🇷',
-    Canada: '🇨🇦',
-    Australia: '🇦🇺',
-    UAE: '🇦🇪',
-    France: '🇫🇷',
+  const [failedCountry, setFailedCountry] = useState('')
+  const imgFailed = failedCountry === country
+
+  if (country === 'USA') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#ffffff" />
+        <rect y="0" width="24" height="1.23" fill="#b22234" />
+        <rect y="2.46" width="24" height="1.23" fill="#b22234" />
+        <rect y="4.92" width="24" height="1.23" fill="#b22234" />
+        <rect y="7.38" width="24" height="1.23" fill="#b22234" />
+        <rect y="9.84" width="24" height="1.23" fill="#b22234" />
+        <rect y="12.3" width="24" height="1.23" fill="#b22234" />
+        <rect y="14.77" width="24" height="1.23" fill="#b22234" />
+        <rect width="10.5" height="8.6" fill="#3c3b6e" />
+        <circle cx="2.5" cy="2.2" r="0.55" fill="#ffffff" />
+        <circle cx="5.2" cy="2.2" r="0.55" fill="#ffffff" />
+        <circle cx="7.9" cy="2.2" r="0.55" fill="#ffffff" />
+        <circle cx="3.8" cy="4.3" r="0.55" fill="#ffffff" />
+        <circle cx="6.6" cy="4.3" r="0.55" fill="#ffffff" />
+        <circle cx="2.5" cy="6.4" r="0.55" fill="#ffffff" />
+        <circle cx="5.2" cy="6.4" r="0.55" fill="#ffffff" />
+        <circle cx="7.9" cy="6.4" r="0.55" fill="#ffffff" />
+      </svg>
+    )
   }
 
+  if (country === 'IND') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect y="0" width="24" height="5.33" fill="#ff9933" />
+        <rect y="5.33" width="24" height="5.34" fill="#ffffff" />
+        <rect y="10.67" width="24" height="5.33" fill="#138808" />
+        <circle cx="12" cy="8" r="2.1" fill="none" stroke="#000080" strokeWidth="0.9" />
+        <circle cx="12" cy="8" r="0.55" fill="#000080" />
+      </svg>
+    )
+  }
+
+  if (country === 'Germany') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect y="0" width="24" height="5.33" fill="#111827" />
+        <rect y="5.33" width="24" height="5.34" fill="#dd0000" />
+        <rect y="10.67" width="24" height="5.33" fill="#ffce00" />
+      </svg>
+    )
+  }
+
+  if (country === 'UK') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#012169" />
+        <path d="M0 0 L24 16 M24 0 L0 16" stroke="#ffffff" strokeWidth="3.2" />
+        <path d="M0 0 L24 16 M24 0 L0 16" stroke="#c8102e" strokeWidth="1.6" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#ffffff" strokeWidth="4.6" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#c8102e" strokeWidth="2.6" />
+      </svg>
+    )
+  }
+
+  if (country === 'Brazil') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#009c3b" />
+        <polygon points="12,2 21,8 12,14 3,8" fill="#ffdf00" />
+        <circle cx="12" cy="8" r="3.2" fill="#002776" />
+        <path d="M9.1 7.6 Q12 6.8 14.9 8.5" fill="none" stroke="#ffffff" strokeWidth="0.7" />
+      </svg>
+    )
+  }
+
+  if (country === 'Canada') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#ffffff" />
+        <rect x="0" width="6" height="16" fill="#d80621" />
+        <rect x="18" width="6" height="16" fill="#d80621" />
+        <polygon
+          points="12,3.5 13.3,6.5 15.8,6 14.2,8.4 15.5,10 12.6,9.8 12,12.8 11.4,9.8 8.5,10 9.8,8.4 8.2,6 10.7,6.5"
+          fill="#d80621"
+        />
+      </svg>
+    )
+  }
+
+  if (country === 'UAE') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect y="0" width="24" height="5.33" fill="#00732f" />
+        <rect y="5.33" width="24" height="5.34" fill="#ffffff" />
+        <rect y="10.67" width="24" height="5.33" fill="#111827" />
+        <rect x="0" width="6.5" height="16" fill="#ff0000" />
+      </svg>
+    )
+  }
+
+  if (country === 'France') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect x="0" width="8" height="16" fill="#002395" />
+        <rect x="8" width="8" height="16" fill="#ffffff" />
+        <rect x="16" width="8" height="16" fill="#ed2939" />
+      </svg>
+    )
+  }
+
+  if (country === 'Australia') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#012169" />
+        <rect width="11" height="8" fill="#012169" />
+        <path d="M0 0 L11 8 M11 0 L0 8" stroke="#ffffff" strokeWidth="1.5" />
+        <path d="M5.5 0 V8 M0 4 H11" stroke="#ffffff" strokeWidth="2.2" />
+        <path d="M5.5 0 V8 M0 4 H11" stroke="#c8102e" strokeWidth="1.2" />
+        <circle cx="18" cy="4" r="1" fill="#ffffff" />
+        <circle cx="20" cy="8" r="1" fill="#ffffff" />
+        <circle cx="17" cy="12" r="1" fill="#ffffff" />
+        <circle cx="6" cy="12" r="1.3" fill="#ffffff" />
+      </svg>
+    )
+  }
+
+  if (country === 'Global') {
+    return (
+      <svg className="gpd-country-flag" viewBox="0 0 24 16" aria-hidden="true">
+        <rect width="24" height="16" fill="#eff6ff" />
+        <circle cx="12" cy="8" r="5.5" fill="none" stroke="#1d4ed8" strokeWidth="1.2" />
+        <ellipse cx="12" cy="8" rx="2.6" ry="5.5" fill="none" stroke="#1d4ed8" strokeWidth="1" />
+        <line x1="6.5" y1="8" x2="17.5" y2="8" stroke="#1d4ed8" strokeWidth="1" />
+      </svg>
+    )
+  }
+
+  const lower = String(country || '').trim().toLowerCase()
+  const iso = COUNTRY_ISO_MAP[lower] || (/^[a-z]{2}$/.test(lower) ? lower : '')
+
+  if (iso && !imgFailed) {
+    return (
+      <img
+        className="gpd-country-flag"
+        src={`https://flagcdn.com/w40/${iso}.png`}
+        srcSet={`https://flagcdn.com/w80/${iso}.png 2x`}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        onError={() => setFailedCountry(country)}
+      />
+    )
+  }
+
+  const code = String(country || 'GL')
+    .replace(/[^a-zA-Z]/g, '')
+    .slice(0, 2)
+    .toUpperCase() || 'GL'
+
   return (
-    <span
-      className="gpd-country-fallback"
-      role="img"
-      aria-label={country}
-    >
-      {flags[country] || country.slice(0, 2).toUpperCase()}
+    <span className="gpd-country-fallback" aria-hidden="true">
+      {code}
     </span>
   )
+}
+
+function getPaginationItems(currentPage, totalPages) {
+  if (totalPages <= 5) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1)
+  }
+
+  const pageSet = new Set([1, totalPages])
+
+  if (currentPage <= 2) {
+    pageSet.add(2)
+    pageSet.add(3)
+  } else if (currentPage >= totalPages - 1) {
+    pageSet.add(totalPages - 2)
+    pageSet.add(totalPages - 1)
+  } else {
+    pageSet.add(currentPage - 1)
+    pageSet.add(currentPage)
+    pageSet.add(currentPage + 1)
+  }
+
+  const sorted = Array.from(pageSet)
+    .filter((page) => page >= 1 && page <= totalPages)
+    .sort((a, b) => a - b)
+
+  const items = []
+
+  for (let i = 0; i < sorted.length; i += 1) {
+    const page = sorted[i]
+    const prev = sorted[i - 1]
+
+    if (prev !== undefined) {
+      if (page - prev === 2) {
+        items.push(prev + 1)
+      } else if (page - prev > 2) {
+        items.push(prev === 1 ? 'ellipsis-prev' : 'ellipsis-next')
+      }
+    }
+
+    items.push(page)
+  }
+
+  return items
 }
 
 export default function GuestPostDashboard({ onNavigate }) {
@@ -185,6 +569,7 @@ export default function GuestPostDashboard({ onNavigate }) {
   const [selectedNiche, setSelectedNiche] = useState('All Niches')
   const [sortBy, setSortBy] = useState('default')
   const [currentPage, setCurrentPage] = useState(1)
+  const [jumpPageInput, setJumpPageInput] = useState('')
 
   const [updatedDate, setUpdatedDate] = useState(() => formatUpdatedDate())
   const [inventorySites, setInventorySites] = useState([])
@@ -372,6 +757,24 @@ export default function GuestPostDashboard({ onNavigate }) {
     const start = (safePage - 1) * ITEMS_PER_PAGE
     return filteredSites.slice(start, start + ITEMS_PER_PAGE)
   }, [filteredSites, safePage])
+
+  const paginationItems = useMemo(
+    () => getPaginationItems(safePage, totalPages),
+    [safePage, totalPages]
+  )
+
+  function handleJumpSubmit() {
+    const trimmed = jumpPageInput.trim()
+    if (!trimmed) return
+
+    const parsed = Number.parseInt(trimmed, 10)
+    if (Number.isFinite(parsed)) {
+      const targetPage = Math.min(totalPages, Math.max(1, parsed))
+      setCurrentPage(targetPage)
+    }
+
+    setJumpPageInput('')
+  }
 
   function handleResetFilters() {
     setSearchQuery('')
@@ -712,44 +1115,115 @@ export default function GuestPostDashboard({ onNavigate }) {
           >
             <button
               type="button"
-              className="gpd-page-btn"
+              className="gpd-page-arrow"
               disabled={safePage === 1}
               onClick={() => setCurrentPage(safePage - 1)}
+              aria-label="Previous page"
             >
-              Previous
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
             </button>
 
-            {Array.from(
-              { length: totalPages },
-              (_, index) => {
-                const pageNum = index + 1
-                const isCurrent = pageNum === safePage
+            {paginationItems.map((item) => {
+              if (item === 'ellipsis-prev' || item === 'ellipsis-next') {
+                const isPrev = item === 'ellipsis-prev'
+                const jumpTarget = isPrev
+                  ? Math.max(1, safePage - 5)
+                  : Math.min(totalPages, safePage + 5)
 
                 return (
                   <button
-                    key={pageNum}
+                    key={item}
                     type="button"
-                    aria-current={
-                      isCurrent ? 'page' : undefined
-                    }
-                    className={`gpd-page-btn gpd-page-num ${isCurrent ? 'is-active' : ''
-                      }`}
-                    onClick={() => setCurrentPage(pageNum)}
+                    className="gpd-page-ellipsis"
+                    onClick={() => setCurrentPage(jumpTarget)}
+                    aria-label={isPrev ? 'Previous 5 pages' : 'Next 5 pages'}
+                    title={isPrev ? 'Previous 5 pages' : 'Next 5 pages'}
                   >
-                    {pageNum}
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <circle cx="3" cy="8" r="1.2" />
+                      <circle cx="8" cy="8" r="1.2" />
+                      <circle cx="13" cy="8" r="1.2" />
+                    </svg>
                   </button>
                 )
               }
-            )}
+
+              const isCurrent = item === safePage
+
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  aria-current={isCurrent ? 'page' : undefined}
+                  className={`gpd-page-num ${isCurrent ? 'is-active' : ''}`}
+                  onClick={() => setCurrentPage(item)}
+                >
+                  {item}
+                </button>
+              )
+            })}
 
             <button
               type="button"
-              className="gpd-page-btn"
+              className="gpd-page-arrow"
               disabled={safePage === totalPages}
               onClick={() => setCurrentPage(safePage + 1)}
+              aria-label="Next page"
             >
-              Next
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
             </button>
+
+            <div className="gpd-page-jumper">
+              <span className="gpd-page-jumper-label">Go to</span>
+              <input
+                type="text"
+                inputMode="numeric"
+                value={jumpPageInput}
+                onChange={(event) =>
+                  setJumpPageInput(event.target.value.replace(/[^\d]/g, ''))
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    handleJumpSubmit()
+                  }
+                }}
+                onBlur={handleJumpSubmit}
+                className="gpd-page-jump-input"
+                aria-label="Go to page number"
+              />
+              <span className="gpd-page-jumper-label">Page</span>
+            </div>
           </nav>
         )}
       </div>

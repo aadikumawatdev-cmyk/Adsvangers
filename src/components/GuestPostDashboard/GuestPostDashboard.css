@@ -289,6 +289,7 @@
   border-radius: 3px;
   display: block;
   flex-shrink: 0;
+  object-fit: cover;
   box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.12);
 }
 
@@ -370,39 +371,97 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
-.gpd-page-btn {
-  min-width: 40px;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
+.gpd-page-arrow,
+.gpd-page-num,
+.gpd-page-ellipsis {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.gpd-page-arrow {
+  color: #334155;
+}
+
+.gpd-page-arrow:hover:not(:disabled),
+.gpd-page-num:hover:not(.is-active) {
+  background-color: #f1f5f9;
+  color: #1677ff;
+}
+
+.gpd-page-num.is-active {
+  border-color: #1677ff;
+  background-color: #ffffff;
+  color: #1677ff;
+  font-weight: 600;
+}
+
+.gpd-page-arrow:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.gpd-page-ellipsis {
+  color: #94a3b8;
+}
+
+.gpd-page-ellipsis:hover {
+  color: #1677ff;
+}
+
+.gpd-page-jumper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+}
+
+.gpd-page-jumper-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.gpd-page-jump-input {
+  width: 50px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
   background-color: #ffffff;
   color: #0f172a;
   font-family: inherit;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.gpd-page-btn:hover:not(:disabled) {
-  border-color: #0d6efd;
-  color: #0d6efd;
+.gpd-page-jump-input:hover {
+  border-color: #1677ff;
 }
 
-.gpd-page-btn.is-active {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
-  color: #ffffff;
-}
-
-.gpd-page-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.gpd-page-jump-input:focus {
+  outline: none;
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.14);
 }
 
 @media (max-width: 1024px) {
