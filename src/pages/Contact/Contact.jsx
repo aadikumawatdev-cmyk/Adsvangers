@@ -95,7 +95,7 @@ function buildMailtoUrl(roleLabel, data) {
     data.message.trim(),
   ].join('\n')
 
-  return `mailto:ramavtarr45546@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  return `mailto:nidhisharmaks452@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 function Contact() {
@@ -244,7 +244,7 @@ function Contact() {
                 <div>
                   <h3 className="contact-card-label">Email Us</h3>
                   <a
-                    href="mailto:Nidhi@adsvangers.com"
+                    href="mailto:nidhisharmaks452@gmail.com"
                     className="contact-card-link"
                   >
                     Nidhi@adsvangers.com
