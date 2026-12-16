@@ -83,9 +83,10 @@ function getInitialQuoteState() {
   }
 }
 
-function buildMailtoUrl(roleLabel, data) {
+function buildGmailComposeUrl(roleLabel, data) {
   const subject = `[AdsVangers Inquiry - ${roleLabel}] ${data.service}`
   const body = [
+    `Reply-To: ${data.email.trim()}`,
     `Inquiry Type: ${roleLabel}`,
     `Full Name: ${data.name.trim()}`,
     `Email Address: ${data.email.trim()}`,
@@ -95,7 +96,9 @@ function buildMailtoUrl(roleLabel, data) {
     data.message.trim(),
   ].join('\n')
 
-  return `mailto:nidhisharmaks452@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    'nidhisharmaks452@gmail.com'
+  )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 function Contact() {
@@ -131,10 +134,10 @@ function Contact() {
       return
     }
 
-    const mailtoUrl = buildMailtoUrl(activeRole.label, formData)
+    const gmailUrl = buildGmailComposeUrl(activeRole.label, formData)
     setSubmitted(true)
     setError('')
-    window.location.href = mailtoUrl
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer')
   }
 
   function handleReset() {
@@ -244,10 +247,12 @@ function Contact() {
                 <div>
                   <h3 className="contact-card-label">Email Us</h3>
                   <a
-                    href="mailto:nidhisharmaks452@gmail.com"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=nidhisharmaks452@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="contact-card-link"
                   >
-                    Nidhi@adsvangers.com
+                    nidhisharmaks452@gmail.com
                   </a>
                 </div>
               </div>
@@ -382,7 +387,7 @@ function Contact() {
             {submitted ? (
               <div className="contact-success" role="status">
                 <div className="contact-success-badge" aria-hidden="true">
-                  ✓
+                  Γ£ô
                 </div>
                 <h3 className="contact-success-title">Message Sent!</h3>
                 <p className="contact-success-text">
@@ -393,7 +398,9 @@ function Contact() {
                 </p>
                 <div className="contact-success-actions">
                   <a
-                    href={buildMailtoUrl(activeRole.label, formData)}
+                    href={buildGmailComposeUrl(activeRole.label, formData)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="contact-submit-btn contact-mailto-link"
                   >
                     Open Email Draft
@@ -501,8 +508,8 @@ function Contact() {
               businesses with high-authority publishers. Whether you are a{' '}
               <strong>Buyer</strong> looking to boost organic rankings through
               contextual backlinks, technical SEO, and high-ROAS Google &amp; Meta
-              campaigns—or a <strong>Publisher</strong> partnering to monetize
-              credible editorial content—we deliver transparent metrics, real
+              campaignsΓÇöor a <strong>Publisher</strong> partnering to monetize
+              credible editorial contentΓÇöwe deliver transparent metrics, real
               traffic, and measurable growth at every step.
             </p>
           </div>

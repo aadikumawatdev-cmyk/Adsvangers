@@ -310,10 +310,10 @@ function Privacy({ onNavigate }) {
                         </svg>
                       </a>
                       <a
-                        href="mailto:Nidhi@adsvangers.com"
+                        href="mailto:nidhisharmaks452@gmail.com"
                         className="terms-email-link"
                       >
-                        Nidhi@adsvangers.com
+                        nidhisharmaks452@gmail.com
                       </a>
                     </div>
                   )}

@@ -136,6 +136,23 @@ export default function Admin({ onNavigate }) {
     setCsvRefreshKey((prev) => prev + 1)
   }
 
+  const handleRemoveAllCsv = async () => {
+    setCsvError('')
+    const { error } = await supabase
+      .from('websites')
+      .delete()
+      .neq('domain', '')
+
+    if (error) {
+      setCsvError(`Could not remove CSV sites: ${error.message}`)
+      return
+    }
+
+    localStorage.removeItem('adsvangers_csv_sites')
+    setCsvSites([])
+    setCsvRefreshKey((prev) => prev + 1)
+  }
+
   // FETCH WEBSITES FROM SUPABASE
   useEffect(() => {
     if (!session) {
@@ -741,6 +758,16 @@ export default function Admin({ onNavigate }) {
                     Total: {csvSites.length} | Updated: {updatedCount} | Pending: {pendingCount}
                   </p>
                 </div>
+                {csvSites.length > 0 && (
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--outline"
+                    style={{ borderColor: '#dc2626', color: '#dc2626' }}
+                    onClick={handleRemoveAllCsv}
+                  >
+                    Remove Uploaded CSV
+                  </button>
+                )}
               </div>
 
               <div style={{ marginTop: '20px', marginBottom: '25px' }}>

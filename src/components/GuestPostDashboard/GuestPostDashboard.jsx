@@ -567,7 +567,7 @@ export default function GuestPostDashboard({ onNavigate }) {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCountry, setSelectedCountry] = useState('All Countries')
   const [selectedNiche, setSelectedNiche] = useState('All Niches')
-  const [sortBy, setSortBy] = useState('default')
+  const [sortBy, setSortBy] = useState('traffic-desc')
   const [currentPage, setCurrentPage] = useState(1)
   const [jumpPageInput, setJumpPageInput] = useState('')
 
@@ -780,7 +780,7 @@ export default function GuestPostDashboard({ onNavigate }) {
     setSearchQuery('')
     setSelectedCountry('All Countries')
     setSelectedNiche('All Niches')
-    setSortBy('default')
+    setSortBy('traffic-desc')
     setCurrentPage(1)
   }
 
