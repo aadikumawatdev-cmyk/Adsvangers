@@ -537,7 +537,7 @@ function About() {
                 text="Ready to Rank Higher & Scale Your Digital Revenue?"
               />
             </div>
-            <a href="#contact" className="about-cta-btn">
+            <a href="contact" className="about-cta-btn">
               <span>Request Free SEO Audit</span>
               <svg
                 width="15"

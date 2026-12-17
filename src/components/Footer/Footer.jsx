@@ -5,7 +5,7 @@ const quickLinks = [
   { label: 'Home', page: 'home', href: '#home' },
   { label: 'About Us', page: 'about', href: '#about' },
   { label: 'Services', page: 'services', href: '#services' },
-  { label: 'Projects', page: 'home', href: '#projects' },
+  { label: 'Press Release', page: 'press-release', href: 'press-release' },
   { label: 'Blog', page: 'blog', href: '#blog' },
   { label: 'Contact', page: 'contact', href: '#contact' },
 ]
@@ -194,7 +194,12 @@ function Footer({ onNavigate }) {
                       <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
                     </svg>
                   </span>
-                  <a href="mailto:info@touron.com" className="adsven-contact-link">
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=nidhisharmaks452@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="adsven-contact-link"
+                  >
                     nidhisharmaks452@gmail.com
                   </a>
                 </li>
