@@ -7,6 +7,7 @@ import Services from './pages/Services/Services'
 import Blog from './pages/Blog/Blog'
 import PressRelease from './pages/PressRelease/PressRelease'
 import Admin from './pages/Admin/Admin'
+import NotFound from './pages/NotFound/NotFound'
 import GuestPost from './pages/GuestPost/GuestPost'
 import Terms from './pages/Terms/Terms'
 import Privacy from './pages/Privacy/Privacy'
@@ -28,11 +29,19 @@ function getPageFromPath() {
   if (path === '/terms' || hash === '#terms') return 'terms'
   if (path === '/privacy' || hash === '#privacy') return 'privacy'
 
-  return 'home'
+  if (path === '/' || path === '' || path === '/home' || path.startsWith('/projects/')) return 'home'
+
+  return '404'
 }
 
 function App() {
   const [activePage, setActivePage] = useState(getPageFromPath)
+
+  useEffect(() => {
+    if (activePage === '404' && window.location.pathname !== '/404') {
+      window.history.replaceState({}, '', '/404')
+    }
+  }, [activePage])
 
   useEffect(() => {
     function handlePopState() {
@@ -97,6 +106,10 @@ function App() {
 
     if (activePage === 'privacy') {
       return <Privacy onNavigate={handleNavigate} />
+    }
+
+    if (activePage === '404') {
+      return <NotFound onNavigate={handleNavigate} />
     }
 
     return <Home onNavigate={handleNavigate} />

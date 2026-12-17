@@ -31,7 +31,6 @@ const DEFAULT_ENQUIRIES = [
 
 const NAV_TABS = [
   { id: 'dashboard', label: 'Dashboard' },
-  { id: 'website', label: 'Website Management' },
   { id: 'seo', label: 'SEO Inventory' },
   { id: 'enquiries', label: 'Contact Enquiries' },
   { id: 'users', label: 'User Management' },
@@ -358,6 +357,8 @@ export default function Admin({ onNavigate }) {
     : 0
 
   // CHART DATA
+  const [hoveredPoint, setHoveredPoint] = useState(null)
+
   const chartPoints = useMemo(() => {
     const limit =
       visitsRange === 'Last 7 Days'
@@ -372,6 +373,7 @@ export default function Admin({ onNavigate }) {
       return {
         line: '10,150 490,150',
         area: 'M10 150 L490 150 L490 160 L10 160 Z',
+        pointsData: [],
       }
     }
 
@@ -379,21 +381,39 @@ export default function Admin({ onNavigate }) {
     const maxVal = Math.max(...values, 1)
     const step = list.length > 1 ? 480 / (list.length - 1) : 480
 
-    const pts = values.map((v, i) => {
+    let runningTraffic = 0
+    const pointsData = list.map((site, i) => {
       const x = Math.round(10 + i * step)
-      const y = Math.round(145 - (v / maxVal) * 110)
-      return `${x},${y}`
+      const y = Math.round(145 - (values[i] / maxVal) * 110)
+      runningTraffic += values[i]
+      const formattedRunning =
+        runningTraffic >= 1_000_000
+          ? `${(runningTraffic / 1_000_000).toFixed(1)}M`
+          : runningTraffic >= 1_000
+            ? `${(runningTraffic / 1_000).toFixed(1)}K`
+            : `${runningTraffic}`
+      return {
+        x,
+        y,
+        domain: site.domain,
+        traffic: site.traffic,
+        cumulativeTraffic: formattedRunning,
+        siteIndex: i + 1,
+        dr: site.dr,
+        da: site.da,
+      }
     })
 
+    const pts = pointsData.map((p) => `${p.x},${p.y}`)
     const line = pts.join(' ')
-    const lastX = Math.round(10 + (values.length - 1) * step)
+    const lastX = pointsData[pointsData.length - 1].x
 
     const area =
       `M${pts[0].replace(',', ' ')} ` +
       `L${pts.slice(1).map((p) => p.replace(',', ' ')).join(' L')} ` +
       `L${lastX} 160 L10 160 Z`
 
-    return { line, area }
+    return { line, area, pointsData }
   }, [csvSites, visitsRange])
 
   // SESSION LOADING
@@ -617,27 +637,68 @@ export default function Admin({ onNavigate }) {
                     <span className="admin-pill">{visitsRange}</span>
                   </div>
 
-                  <svg
-                    viewBox="0 0 500 170"
-                    className="admin-chart"
-                    aria-label="Website visits chart"
-                  >
-                    <defs>
-                      <linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#ff4500" stopOpacity="0.35" />
-                        <stop offset="100%" stopColor="#ff4500" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
+                  <div className="admin-chart-wrap" onMouseLeave={() => setHoveredPoint(null)}>
+                    {hoveredPoint && (
+                      <div
+                        className="admin-chart-tooltip"
+                        style={{
+                          left: `${Math.min(84, Math.max(16, (hoveredPoint.x / 500) * 100))}%`,
+                          top: `${(hoveredPoint.y / 170) * 100}%`,
+                          transform:
+                            hoveredPoint.y < 55
+                              ? 'translate(-50%, 16px)'
+                              : 'translate(-50%, -115%)',
+                        }}
+                      >
+                        <strong>
+                          Sites 1–{hoveredPoint.siteIndex} ({visitsRange})
+                        </strong>
+                        <span>Total Traffic: {hoveredPoint.cumulativeTraffic}</span>
+                      </div>
+                    )}
+                    <svg
+                      viewBox="0 0 500 170"
+                      className="admin-chart"
+                      aria-label="Website visits chart"
+                    >
+                      <defs>
+                        <linearGradient id="visitGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#ff4500" stopOpacity="0.35" />
+                          <stop offset="100%" stopColor="#ff4500" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
 
-                    <path d={chartPoints.area} fill="url(#visitGrad)" />
+                      <path d={chartPoints.area} fill="url(#visitGrad)" />
 
-                    <polyline
-                      fill="none"
-                      stroke="#ff4500"
-                      strokeWidth="3"
-                      points={chartPoints.line}
-                    />
-                  </svg>
+                      <polyline
+                        fill="none"
+                        stroke="#ff4500"
+                        strokeWidth="3"
+                        points={chartPoints.line}
+                      />
+
+                      {chartPoints.pointsData.map((pt, idx) => (
+                        <g key={idx}>
+                          <circle
+                            cx={pt.x}
+                            cy={pt.y}
+                            r={hoveredPoint?.domain === pt.domain ? 6 : 4}
+                            fill="#ff4500"
+                            stroke="#ffffff"
+                            strokeWidth="2"
+                          />
+                          <circle
+                            cx={pt.x}
+                            cy={pt.y}
+                            r="14"
+                            fill="transparent"
+                            style={{ cursor: 'pointer' }}
+                            onMouseEnter={() => setHoveredPoint(pt)}
+                          />
+                        </g>
+                      ))}
+                    </svg>
+                  </div>
                 </section>
 
                 <section className="admin-panel">
@@ -830,35 +891,8 @@ export default function Admin({ onNavigate }) {
           {activeTab === 'website' && (
             <section className="admin-panel">
               <div className="admin-panel__head">
-                <h2>Website Management (Add / Delete / Customize Sections)</h2>
+                <h2>Website Management</h2>
               </div>
-
-              <div style={{ marginBottom: '25px' }}>
-                <CsvImport onImportComplete={handleCsvImportComplete} />
-              </div>
-
-              <form className="admin-inline-form" onSubmit={handleAddSection}>
-                <input
-                  type="text"
-                  placeholder="New section title..."
-                  value={newSectionName}
-                  onChange={(e) => setNewSectionName(e.target.value)}
-                />
-
-                <select
-                  value={newSectionPage}
-                  onChange={(e) => setNewSectionPage(e.target.value)}
-                >
-                  <option>Home</option>
-                  <option>Services</option>
-                  <option>Press Release</option>
-                  <option>About</option>
-                </select>
-
-                <button type="submit" className="admin-btn admin-btn--primary">
-                  Add Section
-                </button>
-              </form>
 
               <table className="admin-table">
                 <thead>
